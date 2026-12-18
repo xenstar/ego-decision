@@ -8,9 +8,7 @@
 
 <p>A Jev 1.16 decision layer for <a href="https://github.com/citrolabs/ego-lite">Ego Lite</a>.<br/>One tag, one goal, one persistent tab. No click-by-click plan.</p>
 
-<p><strong>1.61x faster</strong> and <strong>3.35x cheaper</strong> than a general LLM making each step decision in our 8-task benchmark, with 100% success on both arms.</p>
-
-[Get started](#-get-started) · [Benchmark](#-benchmark) · [How it works](#-how-it-works) · [Report Bug][issues-link] · [Request Feature][issues-link]
+[Get started](#-get-started) · [How it works](#-how-it-works) · [Report Bug][issues-link] · [Request Feature][issues-link]
 
 [![][github-stars-shield]][github-stars-link]
 [![][github-forks-shield]][github-forks-link]
@@ -136,30 +134,11 @@ On macOS or Linux, copy `SKILL.md` and `references/` into your agent's skills fo
 ## 🎯 What you get
 
 - [x] 🧠 **One tag, one goal** - Jev 1.16 picks the next operation and target on every step. The main model waits for one result.
-- [x] ⚡ **Fast, cheap steps** - 1.61x faster wall time and 3.35x cheaper than a general model per step in our benchmark, with the same 100% success rate.
+- [x] ⚡ **Fast, cheap steps** - a Jev decision per step replaces a main-model turn per click.
 - [x] 🪟 **Persistent tabs** - reuses the `ego-goal` space, keeps result tabs open, and stops the agent animation on success.
 - [x] 🗂️ **Multi-tab following** - follows links that open new tabs, switches back, and can select an existing tab with `--tab`.
 - [x] 🔐 **Key stays local** - reads your API key from a file outside the repo and passes it to the runtime through a temporary config file.
 - [x] 🧩 **Validated actions** - checks each proposed operation against the current page before Ego executes it.
-
-<div align="right">
-
-[![][back-to-top]](#readme-top)
-
-</div>
-
-## 📊 Benchmark
-
-Paired outcome benchmark: 8 tasks x 5 runs per arm on a local fixture, same goals, same Ego Lite page operations, objective success checks.
-
-| Metric | Jev 1.16 | Direct (gpt-4o-mini) | Delta |
-|---|---|---|---|
-| Success | 40/40 (100%) | 40/40 (100%) | same |
-| Median wall time | 3082 ms | 4949 ms | **1.61x faster** |
-| Avg decision time per run | 759 ms | 2394 ms | 3.15x faster |
-| Cost per task | $0.000079 | $0.000265 | **3.35x cheaper** |
-
-Direct arm = the same loop with a general chat model making each step decision. Local static fixture, one model pair, 5 runs per task. See [bench/RESULTS.md](bench/RESULTS.md) for per-task numbers, the raw data, and limitations.
 
 <div align="right">
 

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Tag @ego-decision and say the goal. Jev 1.16 runs every browser step for Ego Lite, 1.6x faster than a general LLM per step in our local benchmark",
+  "description": "Tag @ego-decision and say the goal. Jev 1.16 runs every browser step for Ego Lite in one persistent TaskSpace",
   "keywords": [
     "ego-lite",
     "ego-browser",
@@ -21,8 +21,7 @@
     "url": "https://github.com/xenstar/ego-decision/issues"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs",
-    "bench": "node bench/run.mjs"
+    "test": "node --test test/*.test.mjs"
   },
   "engines": {
     "node": ">=22"
