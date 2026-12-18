@@ -8,7 +8,9 @@
 
 <p>A Jev 1.16 decision layer for <a href="https://github.com/citrolabs/ego-lite">Ego Lite</a>.<br/>One tag, one goal, one persistent tab. No click-by-click plan.</p>
 
-[Get started](#-get-started) · [How it works](#-how-it-works) · [Report Bug][issues-link] · [Request Feature][issues-link]
+<p><strong>1.91x faster</strong> with half the main-model steps and tool calls of using <code>ego-browser</code> directly in our 8-task OpenCode skill benchmark, with 100% success on both arms.</p>
+
+[Get started](#-get-started) · [Benchmark](#-benchmark) · [How it works](#-how-it-works) · [Report Bug][issues-link] · [Request Feature][issues-link]
 
 [![][github-stars-shield]][github-stars-link]
 [![][github-forks-shield]][github-forks-link]
@@ -134,11 +136,31 @@ On macOS or Linux, copy `SKILL.md` and `references/` into your agent's skills fo
 ## 🎯 What you get
 
 - [x] 🧠 **One tag, one goal** - Jev 1.16 picks the next operation and target on every step. The main model waits for one result.
-- [x] ⚡ **Fast, cheap steps** - a Jev decision per step replaces a main-model turn per click.
+- [x] ⚡ **Fast, cheap steps** - 1.91x faster than the direct `ego-browser` skill with half the main-model steps in our 8-task benchmark.
 - [x] 🪟 **Persistent tabs** - reuses the `ego-goal` space, keeps result tabs open, and stops the agent animation on success.
 - [x] 🗂️ **Multi-tab following** - follows links that open new tabs, switches back, and can select an existing tab with `--tab`.
 - [x] 🔐 **Key stays local** - reads your API key from a file outside the repo and passes it to the runtime through a temporary config file.
 - [x] 🧩 **Validated actions** - checks each proposed operation against the current page before Ego executes it.
+
+<div align="right">
+
+[![][back-to-top]](#readme-top)
+
+</div>
+
+## 📊 Benchmark
+
+Same OpenCode agent, same main model (`codexplus/group/deepseek`), same 8 local fixture tasks, same objective checks. One arm uses only the `ego-browser` skill; the other uses only `ego-decision`.
+
+| Metric | `ego-decision` | `ego-browser` direct | Delta |
+|---|---|---|---|
+| Success | 8/8 (100%) | 8/8 (100%) | same |
+| Median wall time | 35.9s | 68.6s | **1.91x faster** |
+| Median main-model steps | 5 | 10.5 | 2.1x fewer |
+| Mean tool calls | 4.9 | 9.5 | 1.95x fewer |
+| Output + reasoning tokens | 11,786 | 23,748 | 2.01x fewer |
+
+Pilot sample: 8 tasks, 1 run each per arm. Local static fixture, one main model. See [bench/RESULTS.md](bench/RESULTS.md) for per-task numbers, raw data, and limitations.
 
 <div align="right">
 

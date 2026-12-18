@@ -1,0 +1,624 @@
+{
+  "generatedAt": "2026-12-18T22:01:23.200Z",
+  "runs": 1,
+  "model": "codexplus/group/deepseek",
+  "tasks": [
+    "search",
+    "click-chain",
+    "pagination",
+    "form",
+    "new-tab",
+    "select",
+    "read",
+    "multi-step"
+  ],
+  "arms": {
+    "decision": {
+      "model": "codexplus/group/deepseek",
+      "runs": 8,
+      "passed": 8,
+      "successRate": 1,
+      "medianWallMsPassed": 35905,
+      "medianWallMsAll": 35905,
+      "meanWallMsPassed": 42732.125,
+      "medianSteps": 5,
+      "meanSteps": 5.875,
+      "meanToolCalls": 4.875,
+      "totalInputTokens": 231279,
+      "totalOutputTokens": 7030,
+      "totalReasoningTokens": 4756,
+      "totalCacheReadTokens": 2450510,
+      "totalCostUsd": 0
+    },
+    "direct": {
+      "model": "codexplus/group/deepseek",
+      "runs": 8,
+      "passed": 8,
+      "successRate": 1,
+      "medianWallMsPassed": 68558,
+      "medianWallMsAll": 68558,
+      "meanWallMsPassed": 69367.625,
+      "medianSteps": 10.5,
+      "meanSteps": 10.5,
+      "meanToolCalls": 9.5,
+      "totalInputTokens": 264067,
+      "totalOutputTokens": 14130,
+      "totalReasoningTokens": 9618,
+      "totalCacheReadTokens": 4275584,
+      "totalCostUsd": 0
+    }
+  },
+  "results": [
+    {
+      "task": "search",
+      "arm": "decision",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 19541,
+      "steps": 3,
+      "toolCalls": 2,
+      "toolNames": [
+        "skill",
+        "execute"
+      ],
+      "tokens": {
+        "input": 57154,
+        "output": 324,
+        "reasoning": 189,
+        "cacheRead": 90880
+      },
+      "costUsd": 0,
+      "finalText": "Task succeeded. I typed \"aurora\" into the search box and submitted the search; the page then navigated to the results page.\n\n- **Final URL:** http://127.0.0.1:6602/results?q=aurora\n- **Success check:** Passed — the final URL contains `/results?q=aurora`\n- **Steps:** 2 (typed and submitted \"aurora\", then a post-submit click was skipped because the page had already changed)\n- **Space:** kept open (id 176) so you can review the results tab yourself; results show \"Aurora Lamp\" for q=aurora\n\n🧑‍⚖️ Second Judge: ➖ Not checked — the result was decided by a deterministic check of the final URL, not a semantic review.",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/",
+        "/favicon.ico",
+        "/results?q=aurora"
+      ]
+    },
+    {
+      "task": "search",
+      "arm": "direct",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 52084,
+      "steps": 6,
+      "toolCalls": 5,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 62005,
+        "output": 955,
+        "reasoning": 912,
+        "cacheRead": 181760
+      },
+      "costUsd": 0,
+      "finalText": "Final URL: `http://127.0.0.1:6602/results?q=aurora`\n\nWhat happened in the browser (using only the `ego-browser` skill):\n- Opened `http://127.0.0.1:6602/` and found the search box.\n- Typed `aurora` into it and clicked **Search**.\n- The page moved to **Search Results**, showing \"Results for: q=aurora\" and a listing for \"Aurora Lamp\".\n- The task browser space was closed afterward.\n\nTask succeeded: the final URL contains `/results?q=aurora`, matching the success check.\n\n🧑‍⚖️ Second Judge: ➖ Not checked — the result was confirmed directly from the final browser URL, which contains `/results?q=aurora`.",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/",
+        "/results?q=aurora"
+      ]
+    },
+    {
+      "task": "click-chain",
+      "arm": "decision",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 58354,
+      "steps": 7,
+      "toolCalls": 6,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 0,
+        "output": 1456,
+        "reasoning": 404,
+        "cacheRead": 413568
+      },
+      "costUsd": 0,
+      "finalText": "Task succeeded.\n\n- **Final URL:** `http://127.0.0.1:6602/product/blue-widget`\n- **Steps (2):** clicked \"Widgets\" → `/category/widgets`; clicked \"Blue Widget\" → `/product/blue-widget`\n- **Final page:** title \"Blue Widget\", price $12. The tab was kept open for you (space 176, page `p1`).\n- **Path used:** only the ego-decision skill via `ego-goal`.\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 4/4 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/",
+        "/category/widgets",
+        "/product/blue-widget"
+      ]
+    },
+    {
+      "task": "click-chain",
+      "arm": "direct",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 66956,
+      "steps": 11,
+      "toolCalls": 10,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 60937,
+        "output": 2011,
+        "reasoning": 949,
+        "cacheRead": 595328
+      },
+      "costUsd": 0,
+      "finalText": "Task succeeded.\n\n1. Opened **Widgets** at `http://127.0.0.1:6602/category/widgets`.\n2. Opened **Blue Widget**.\n3. Final URL: `http://127.0.0.1:6602/product/blue-widget`.\n\nThe final URL contains `/product/blue-widget`, and the page heading reads **Blue Widget**.\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 4/4 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/",
+        "/category/widgets",
+        "/product/blue-widget"
+      ]
+    },
+    {
+      "task": "pagination",
+      "arm": "decision",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 35118,
+      "steps": 5,
+      "toolCalls": 4,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 0,
+        "output": 756,
+        "reasoning": 435,
+        "cacheRead": 280064
+      },
+      "costUsd": 0,
+      "finalText": "Task succeeded. Using only the ego-decision path, the browser clicked **Next** to page 2, then opened **Target Item**.\n\n**Final URL:** http://127.0.0.1:6602/item/target-item\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 3/3 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/list?page=1",
+        "/list?page=2",
+        "/item/target-item"
+      ]
+    },
+    {
+      "task": "pagination",
+      "arm": "direct",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 86114,
+      "steps": 15,
+      "toolCalls": 14,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 13075,
+        "output": 2370,
+        "reasoning": 1913,
+        "cacheRead": 890624
+      },
+      "costUsd": 0,
+      "finalText": "Task succeeded.\n\n- **Final URL:** `http://127.0.0.1:6602/item/target-item`\n- **Success check:** Passed — final URL contains `/item/target-item`, and the Target Item page loaded.\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 4/4 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/list?page=1",
+        "/list?page=2",
+        "/item/target-item"
+      ]
+    },
+    {
+      "task": "form",
+      "arm": "decision",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 84568,
+      "steps": 10,
+      "toolCalls": 9,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 1669,
+        "output": 1397,
+        "reasoning": 1659,
+        "cacheRead": 582656
+      },
+      "costUsd": 0,
+      "finalText": "Task succeeded.\n\n- **Final URL:** `http://127.0.0.1:6602/thanks?name=Ada&email=ada%40example.com`\n- **Page shown:** \"Thank you — Thanks, Ada. Your message was sent.\"\n- **How it went:** The first run of the decision-driven browser tool typed both values as one string by mistake (I passed them as a single comma-separated value), so the run stopped before the email. A second run on the same open tab typed \"Ada\" into Name, \"ada@example.com\" into Email, and clicked **Send message** in 3 steps; the success check on `/thanks` passed. The tab was left open for you.\n- **Second Judge check:** 🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 4/4 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/contact",
+        "/contact",
+        "/thanks?name=Ada&email=ada%40example.com"
+      ]
+    },
+    {
+      "task": "form",
+      "arm": "direct",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 85090,
+      "steps": 10,
+      "toolCalls": 9,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 60547,
+        "output": 1992,
+        "reasoning": 1193,
+        "cacheRead": 431232
+      },
+      "costUsd": 0,
+      "finalText": "Final URL: `http://127.0.0.1:6602/thanks?name=Ada&email=ada%40example.com`\n\nTask succeeded. The confirmation page showed: “Thanks, Ada. Your message was sent.”\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_gate; 4/4 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/contact",
+        "/thanks?name=Ada&email=ada%40example.com"
+      ]
+    },
+    {
+      "task": "new-tab",
+      "arm": "decision",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 42571,
+      "steps": 7,
+      "toolCalls": 6,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 57814,
+        "output": 1316,
+        "reasoning": 620,
+        "cacheRead": 336590
+      },
+      "costUsd": 0,
+      "finalText": "Success — clicked the **Target Page** link in 1 step.\n\n- **Final URL:** http://127.0.0.1:6602/target\n- **Success check:** Passed — URL contains `/target`\n- **Space ID:** 176, with pages kept open\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 3/3 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/",
+        "/target"
+      ]
+    },
+    {
+      "task": "new-tab",
+      "arm": "direct",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 58028,
+      "steps": 10,
+      "toolCalls": 9,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 60695,
+        "output": 1785,
+        "reasoning": 786,
+        "cacheRead": 460288
+      },
+      "costUsd": 0,
+      "finalText": "The task succeeded.\n\n- I opened `http://127.0.0.1:6602/` using only the ego-browser skill and found the \"Target Page\" link in the page snapshot.\n- Clicking the link opened a new tab (p2) titled **Target Page**.\n- **Final URL:** `http://127.0.0.1:6602/target` — it contains `/target`, so the success check passed.\n- The page content showed the heading \"Target Page\" and the text \"This is the target page.\"\n- I then closed the task space cleanly.\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 1/1 statement confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/",
+        "/target"
+      ]
+    },
+    {
+      "task": "select",
+      "arm": "decision",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 31027,
+      "steps": 5,
+      "toolCalls": 4,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 57272,
+        "output": 632,
+        "reasoning": 250,
+        "cacheRead": 221952
+      },
+      "costUsd": 0,
+      "finalText": "The task succeeded.\n\n- **Final URL:** `http://127.0.0.1:6602/choice?plan=pro`\n- **What happened:** In the dropdown I selected **Pro**, then clicked **Continue**. The page now reads \"Plan chosen — Selected plan: pro.\"\n- **Steps:** 2, all through `ego-goal`. The two tabs were left open for you (space 176).\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 3/3 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/plans",
+        "/choice?plan=pro"
+      ]
+    },
+    {
+      "task": "select",
+      "arm": "direct",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 55175,
+      "steps": 10,
+      "toolCalls": 9,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 4813,
+        "output": 1707,
+        "reasoning": 2038,
+        "cacheRead": 496384
+      },
+      "costUsd": 0,
+      "finalText": "Final URL: `http://127.0.0.1:6602/choice?plan=pro`\n\nTask succeeded: the Pro plan was selected and Continue opened the expected page.\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 3/3 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/plans",
+        "/choice?plan=pro"
+      ]
+    },
+    {
+      "task": "read",
+      "arm": "decision",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 36692,
+      "steps": 5,
+      "toolCalls": 4,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 0,
+        "output": 593,
+        "reasoning": 433,
+        "cacheRead": 308992
+      },
+      "costUsd": 0,
+      "finalText": "Task succeeded in 1 step using the `ego-decision` / `ego-goal` path.\n\n- **Final URL:** `http://127.0.0.1:6602/article`\n- **Code word:** `ORCHID-42`\n- **Space ID:** `176` (tabs kept open)\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 3/3 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/",
+        "/article"
+      ]
+    },
+    {
+      "task": "read",
+      "arm": "direct",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 81334,
+      "steps": 11,
+      "toolCalls": 10,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "openviking_read",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 0,
+        "output": 1844,
+        "reasoning": 827,
+        "cacheRead": 625024
+      },
+      "costUsd": 0,
+      "finalText": "**Task succeeded.** I clicked the Article link on the fixture home page and landed on the article.\n\n- **Final URL:** `http://127.0.0.1:6602/article` (contains `/article`)\n- **Code word:** `ORCHID-42`\n\nThe page text read: \"The secret code word is ORCHID-42. Keep it for your report.\"\n\nI ran this only through the ego-browser skill's own API, as requested. The task space is now closed.\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 3/3 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/",
+        "/article"
+      ]
+    },
+    {
+      "task": "multi-step",
+      "arm": "decision",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 33986,
+      "steps": 5,
+      "toolCalls": 4,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 57370,
+        "output": 556,
+        "reasoning": 766,
+        "cacheRead": 215808
+      },
+      "costUsd": 0,
+      "finalText": "Task succeeded in 2 steps.\n\n- **Final URL:** `http://127.0.0.1:6602/docs/api`\n- **Page:** API Reference\n- **API token:** `TOKEN-7F3A`\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_verify; 3/3 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/",
+        "/docs",
+        "/docs/api"
+      ]
+    },
+    {
+      "task": "multi-step",
+      "arm": "direct",
+      "run": 0,
+      "model": "codexplus/group/deepseek",
+      "exitCode": 0,
+      "timedOut": false,
+      "wallMs": 70160,
+      "steps": 11,
+      "toolCalls": 10,
+      "toolNames": [
+        "skill",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute",
+        "execute"
+      ],
+      "tokens": {
+        "input": 1995,
+        "output": 1466,
+        "reasoning": 1000,
+        "cacheRead": 594944
+      },
+      "costUsd": 0,
+      "finalText": "**Succeeded.** Opened Docs, then clicked API Reference.\n\n- **Final URL:** `http://127.0.0.1:6602/docs/api` (contains `/docs/api`)\n- **API token shown:** `TOKEN-7F3A`\n\nUsed only the `ego-browser` skill; no ego-goal or ego-decision. The task space was closed after reading the token.\n\n🧑‍⚖️ Second Judge: ✅ Checked and approved — no action needed. (secondjudge_gate; 3/3 statements confirmed)",
+      "success": true,
+      "requestOk": true,
+      "answerOk": true,
+      "requests": [
+        "/",
+        "/docs",
+        "/docs/api"
+      ]
+    }
+  ]
+}
