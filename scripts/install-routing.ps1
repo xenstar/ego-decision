@@ -2,7 +2,7 @@ param(
   [switch]$Restore
 )
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+$root = Split-Path -Parent $PSScriptRoot
 $officialTarget = Join-Path $env:USERPROFILE '.local\share\ego\ego-skills'
 $officialSkill = Join-Path $officialTarget 'SKILL.md'
 $stateDir = Join-Path $env:USERPROFILE '.config\ego-lite-decision'
