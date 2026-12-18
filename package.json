@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Jev decision layer for Ego Lite: run a multi-step browser goal in one persistent TaskSpace",
+  "description": "Tag @ego-decision and say the goal. Jev 1.16 runs every browser step for Ego Lite in one persistent TaskSpace",
   "keywords": [
     "ego-lite",
     "ego-browser",

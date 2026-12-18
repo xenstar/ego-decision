@@ -4,9 +4,11 @@
 
 <h1 align="center">ego-decision</h1>
 
-Give Ego Lite one goal. Jev 1.16 runs every browser step and returns the page.
+<h3 align="center">Type <code>@ego-decision</code>. Say what you want. It does the rest.</h3>
 
-[Quick start](#-quick-start) · [Usage](#-usage) · [CLI options](#-cli-options) · [Skill](#-skill) · [Report Bug][issues-link] · [Request Feature][issues-link]
+<p>A Jev 1.16 decision layer for <a href="https://github.com/citrolabs/ego-lite">Ego Lite</a>.<br/>One tag, one goal, one persistent tab. No click-by-click plan.</p>
+
+[Get started](#-get-started) · [How it works](#-how-it-works) · [Report Bug][issues-link] · [Request Feature][issues-link]
 
 [![][github-stars-shield]][github-stars-link]
 [![][github-forks-shield]][github-forks-link]
@@ -16,68 +18,15 @@ Give Ego Lite one goal. Jev 1.16 runs every browser step and returns the page.
 
 </div>
 
-<details>
-<summary><kbd>Table of contents</kbd></summary>
-
-#### TOC
-
-- [✨ Features](#-features)
-- [🧭 How it works](#-how-it-works)
-- [🚀 Quick start](#-quick-start)
-  - [Requirements](#requirements)
-  - [Install](#install)
-  - [Configure](#configure)
-  - [Run your first goal](#run-your-first-goal)
-- [🎯 Usage](#-usage)
-  - [Persistent tabs](#persistent-tabs)
-  - [Page capture and waits](#page-capture-and-waits)
-  - [Pre-flight research](#pre-flight-research)
-- [🧩 CLI options](#-cli-options)
-- [🧠 Skill](#-skill)
-- [🛠️ Local development](#️-local-development)
-- [🤝 Contributing](#-contributing)
-- [🔗 Links](#-links)
-  - [Credits](#credits)
-- [📝 License](#-license)
-
-####
-
-</details>
-
-## ✨ Features
-
-- [x] 🧠 **One goal, one loop** - Jev 1.16 picks the next operation and target on every step, so the main model waits for one result instead of steering each click.
-- [x] 🪟 **Persistent TaskSpace** - reuses the `ego-goal` space across runs, keeps result tabs open, and stops the agent animation on success.
-- [x] 🗂️ **Multi-tab following** - follows links that open new tabs, switches back to the previous tab, and selects an existing tab with `--tab`.
-- [x] 📄 **Page evidence** - returns URL, title, visible text, and table rows, with wait controls for async tables.
-- [x] 🔐 **Key stays local** - reads your API key from a file outside the repo and passes it to the runtime through a temporary config file.
-- [x] 🎛️ **OpenRouter or TypeSafe** - runs on OpenRouter Decisions or TypeSafe direct.
-- [x] 🧩 **Validated actions** - checks each proposed operation against the current page targets before Ego executes it.
-
-<div align="right">
-
-[![][back-to-top]](#readme-top)
-
-</div>
-
-## 🧭 How it works
+## ✨ The whole idea
 
 ```text
-goal + URL + optional --until
-        │
-        ▼
-ego-goal -> Ego Lite page -> compact DOM element table
-        │
-        ▼
-Jev 1.16 decision -> validated operation -> Ego Lite
-        │
-        ▼
-structured result + finalPage (url, title, text, rows)
+@ego-decision open the cheapest 1TB SSD on Amazon and keep the top 3 tabs open
 ```
 
-`ego-goal` takes one goal, a starting URL, and an optional deterministic success check. It observes the Ego page as a compact DOM element table, asks the decision model for the next operation, validates the proposal against the page, and executes it through Ego Lite. The loop stops on success, a blocker, or the step limit.
+You tag the skill, describe the goal in plain language, and go do something else. `ego-decision` researches the options, opens Ego Lite, runs every click and page step with Jev 1.16, and hands back the result with the tabs still open.
 
-The main agent does not participate in every browser step. Second Judge MCP is not used inside the browser loop; the `ego-decision` skill can use it for pre-flight candidate selection and final verification.
+That is the part we built. Everything below is setup and reference, tucked away so it stays out of your way.
 
 <div align="right">
 
@@ -85,15 +34,31 @@ The main agent does not participate in every browser step. Second Judge MCP is n
 
 </div>
 
-## 🚀 Quick start
+## 🚀 Get started
 
-### Requirements
+1. Install [Ego Lite](https://github.com/citrolabs/ego-lite) with `ego-browser` on `PATH`.
+2. Put your OpenRouter key in `~/.config/ego-lite-decision/openrouter.key` and copy `config.example.json` to `~/.config/ego-lite-decision/config.json`.
+3. Install the skill. On Windows, run:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-routing.ps1
+   ```
+
+   On macOS or Linux, copy `SKILL.md` and `references/` into your agent's skills folder.
+4. Tag `@ego-decision` and say what you want.
+
+<details>
+<summary><b>⚙️ Full setup and configuration</b></summary>
+
+<br/>
+
+**Requirements**
 
 - Node.js 22 or newer
-- [Ego Lite](https://github.com/citrolabs/ego-lite) installed with `ego-browser` on `PATH`
+- Ego Lite installed with `ego-browser` on `PATH`
 - An OpenRouter API key, or a TypeSafe API key
 
-### Install
+**Clone the repo**
 
 ```powershell
 git clone https://github.com/xenstar/ego-decision.git
@@ -102,9 +67,9 @@ cd ego-decision
 
 There are no runtime dependencies beyond Node.js and Ego Lite.
 
-### Configure
+**Config files**
 
-Create a config directory outside the repository:
+Create the config folder outside the repo:
 
 - Windows: `%USERPROFILE%\.config\ego-lite-decision\`
 - macOS/Linux: `~/.config/ego-lite-decision/`
@@ -138,7 +103,63 @@ Copy `config.example.json` to `config.json`:
 - `sdkPath`: leave empty to use the installed Ego Lite runtime. To use a built Ego Lite checkout instead, set it to the absolute path of `package/ego-browser/dist/out/index.js`.
 - `~/` expands to your home directory on Windows, macOS, and Linux.
 
-### Run your first goal
+**What the installer does**
+
+On Windows, `scripts\install-routing.ps1` installs `ego-goal.cmd` in `%USERPROFILE%\.local\bin`, the `ego-decision` skill, and the optional `ego-browser` routing overlay. Revert the overlay with `scripts\install-routing.ps1 -Restore`.
+
+</details>
+
+<div align="right">
+
+[![][back-to-top]](#readme-top)
+
+</div>
+
+## 🎯 What you get
+
+- [x] 🧠 **One tag, one goal** - Jev 1.16 picks the next operation and target on every step. The main model waits for one result.
+- [x] ⚡ **Fast, cheap steps** - a Jev decision per step replaces a main-model turn per click.
+- [x] 🪟 **Persistent tabs** - reuses the `ego-goal` space, keeps result tabs open, and stops the agent animation on success.
+- [x] 🗂️ **Multi-tab following** - follows links that open new tabs, switches back, and can select an existing tab with `--tab`.
+- [x] 🔐 **Key stays local** - reads your API key from a file outside the repo and passes it to the runtime through a temporary config file.
+- [x] 🧩 **Validated actions** - checks each proposed operation against the current page before Ego executes it.
+
+<div align="right">
+
+[![][back-to-top]](#readme-top)
+
+</div>
+
+## 🧭 How it works
+
+```text
+@ego-decision + goal
+        │
+        ▼
+pre-flight research (Exa, then TinyFish) -> Second Judge picks the target
+        │
+        ▼
+ego-goal -> Ego Lite page -> compact DOM element table
+        │
+        ▼
+Jev 1.16 decision -> validated operation -> Ego Lite
+        │
+        ▼
+structured result + finalPage (url, title, text, rows)
+```
+
+For research, shopping, recommendation, price-comparison, or site-selection tasks, the skill searches the web first, builds an evidence list, and asks Second Judge to choose or rank the candidate. Then it runs `ego-goal` on the chosen target and keeps the tabs open.
+
+<div align="right">
+
+[![][back-to-top]](#readme-top)
+
+</div>
+
+<details>
+<summary><b>🎯 Run ego-goal from the CLI</b></summary>
+
+<br/>
 
 From the repository root:
 
@@ -150,21 +171,7 @@ node bin\ego-goal.mjs `
   --steps 4
 ```
 
-Or install the launcher and skill on Windows:
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-routing.ps1
-```
-
-That installs `ego-goal.cmd` in `%USERPROFILE%\.local\bin`, the `ego-decision` skill, and the optional `ego-browser` routing overlay. Revert the overlay with `scripts\install-routing.ps1 -Restore`.
-
-<div align="right">
-
-[![][back-to-top]](#readme-top)
-
-</div>
-
-## 🎯 Usage
+With the launcher installed:
 
 ```powershell
 ego-goal --goal "<goal>" --url "<start-url>" --until "<success-url-substring>" --steps 10
@@ -172,7 +179,7 @@ ego-goal --goal "<goal>" --url "<start-url>" --until "<success-url-substring>" -
 
 `--until` is optional. When you omit it, a model-reported `done` is unverified; check `finalPage` before calling the task complete.
 
-### Persistent tabs
+**Persistent tabs**
 
 Each run uses one persistent TaskSpace named `ego-goal`, reused on later calls. On success, `ego-goal` finishes the TaskSpace with its pages kept open: the agent animation stops, but the tabs stay visible.
 
@@ -183,30 +190,24 @@ Each run uses one persistent TaskSpace named `ego-goal`, reused on later calls. 
 - `--keep-space`: debug only; leaves the TaskSpace active and the animation running.
 - Failed runs retain the TaskSpace for retry and report `spaceId`.
 
-When a click opens a new tab, `ego-goal` follows it and remembers the previous tab. The `back` operation returns to the previous tab or browser history. That lets one goal open several links in new tabs, return to the search page, and leave all result tabs open.
+When a click opens a new tab, `ego-goal` follows it and remembers the previous tab. The `back` operation returns to the previous tab or browser history.
 
-### Page capture and waits
+**Page capture and waits**
 
 `ego-goal` returns `finalPage` with `url`, `title`, up to 6000 characters of visible `text` (including open shadow roots), and `rows` from `table tr` / `[role=row]`.
 
 Async tables and logs may render after Jev declares done. Use `--wait-for-selector` or `--wait-for-text` with `--wait-timeout-ms` before the final capture. For large captures, pass `--json-out <path>` and read that file instead of slicing stdout JSON.
 
-### Pre-flight research
+**Supported decision operations**
 
-For research, shopping, recommendation, price-comparison, or site-selection tasks, the `ego-decision` skill runs this order before browsing:
+Click, hover, type, select, scroll, wait, reload, back, tab switching (next/prev/close), press Enter/Escape, and accept/dismiss dialogs. For file upload/download, screenshots, network inspection, or arbitrary page JavaScript, stop and ask the user whether to switch to native Ego.
 
-1. Search the web with Exa first, falling back to TinyFish when Exa fails or is unavailable.
-2. Build a short evidence list with candidate names, prices, specs, trust signals, and source links.
-3. Ask Second Judge to choose or rank the candidate.
-4. Run `ego-goal` on the chosen target and keep the tabs open.
+</details>
 
-<div align="right">
+<details>
+<summary><b>🧩 CLI options</b></summary>
 
-[![][back-to-top]](#readme-top)
-
-</div>
-
-## 🧩 CLI options
+<br/>
 
 | Option | Meaning |
 |---|---|
@@ -236,13 +237,12 @@ For research, shopping, recommendation, price-comparison, or site-selection task
 
 The key is never printed. The parent CLI reads it and passes it to the Ego runtime through a temporary config file.
 
-<div align="right">
+</details>
 
-[![][back-to-top]](#readme-top)
+<details>
+<summary><b>🧠 The ego-decision skill</b></summary>
 
-</div>
-
-## 🧠 Skill
+<br/>
 
 `SKILL.md` is the `ego-decision` skill. It is an exclusive Jev path for Ego Lite and covers:
 
@@ -252,30 +252,37 @@ The key is never printed. The parent CLI reads it and passes it to the Ego runti
 - Final page text, table rows, shadow-root capture, wait controls, `--tab`, and `--json-out`
 - Handoff rules for permission prompts, blockers, and shell quoting
 
-Supported decision operations are click, hover, type, select, scroll, wait, reload, back, tab switching (next/prev/close), press Enter/Escape, and accept/dismiss dialogs. For file upload/download, screenshots, network inspection, or arbitrary page JavaScript, stop and ask the user whether to switch to native Ego.
+Once `ego-decision` is active, every browser step in that conversation goes through `ego-goal`. The official `ego-browser` skill stays untouched.
 
 See [references/decision-layer.md](references/decision-layer.md) for the detailed command and lifecycle notes.
 
-<div align="right">
+</details>
 
-[![][back-to-top]](#readme-top)
+<details>
+<summary><b>🛠️ Local development and tests</b></summary>
 
-</div>
-
-## 🛠️ Local development
-
-Run the provider tests:
+<br/>
 
 ```powershell
 node --test test\provider.test.mjs
-```
-
-Syntax-check the CLI and loop:
-
-```powershell
 node --check bin\ego-goal.mjs
 node --check decider-loop.mjs
 ```
+
+</details>
+
+<details>
+<summary><b>🔗 Credits and attribution</b></summary>
+
+<br/>
+
+- **[jiangkoumo/ego-decision-layer](https://github.com/jiangkoumo/ego-decision-layer)** - MIT, commit `24743cc`. The decision engine in `decider-loop.mjs` is adapted from this project.
+- **[citrolabs/ego-lite](https://github.com/citrolabs/ego-lite)** - MIT. Browser skill references in `references/` are adapted from the Ego Lite `ego-browser` skill package.
+- **[lobehub/lobe-readme-wizard](https://github.com/lobehub/lobe-readme-wizard)** - README layout inspiration.
+
+See [THIRD-PARTY.md](THIRD-PARTY.md) and [AUDIT.md](AUDIT.md) for attribution and the prior-art audit.
+
+</details>
 
 <div align="right">
 
@@ -288,28 +295,6 @@ node --check decider-loop.mjs
 Issues and pull requests are welcome. Open an issue first for larger changes so the CLI surface and TaskSpace behavior stay predictable. Keep changes generic: no personal paths, no committed keys, and no edits to the official `ego-browser` skill.
 
 [![][pr-welcome-shield]][issues-link]
-
-<div align="right">
-
-[![][back-to-top]](#readme-top)
-
-</div>
-
-## 🔗 Links
-
-### Credits
-
-- **[jiangkoumo/ego-decision-layer](https://github.com/jiangkoumo/ego-decision-layer)** - MIT, commit `24743cc`. The decision engine in `decider-loop.mjs` is adapted from this project.
-- **[citrolabs/ego-lite](https://github.com/citrolabs/ego-lite)** - MIT. Browser skill references in `references/` are adapted from the Ego Lite `ego-browser` skill package.
-- **[lobehub/lobe-readme-wizard](https://github.com/lobehub/lobe-readme-wizard)** - README layout inspiration.
-
-See [THIRD-PARTY.md](THIRD-PARTY.md) and [AUDIT.md](AUDIT.md) for attribution and the prior-art audit.
-
-<div align="right">
-
-[![][back-to-top]](#readme-top)
-
-</div>
 
 ---
 
