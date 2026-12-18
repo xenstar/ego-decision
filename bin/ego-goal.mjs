@@ -22,7 +22,7 @@ function usage() {
     "  --until <substring>    Success check: final URL must contain this substring",
     "  --text <value>         Text value to use for TYPE_TEXT (repeatable)",
     "  --steps <n>            Maximum steps (default: 10)",
-    "  --provider <name>      openrouter | typesafe (default: openrouter)",
+    "  --provider <name>      openrouter | typesafe | openai-compatible (default: openrouter)",
     "  --model <id>           Decision model ID (default depends on provider)",
     "  --base-url <url>       Override provider API base URL",
     "  --key-file <path>      File containing the API key",
@@ -107,7 +107,9 @@ async function main() {
   const provider = args.provider || config.provider || "openrouter";
   const defaults = provider === "typesafe"
     ? { baseUrl: "https://api.typesafe.ai/v1", model: "jev-1.16.0" }
-    : { baseUrl: "https://openrouter.ai/api/v1", model: "typesafe/jev-1.16" };
+    : provider === "openai-compatible"
+      ? { baseUrl: "https://openrouter.ai/api/v1", model: "openai/gpt-4o-mini" }
+      : { baseUrl: "https://openrouter.ai/api/v1", model: "typesafe/jev-1.16" };
   const model = args.model || config.model || defaults.model;
   const baseUrl = args["base-url"] || config.baseUrl || defaults.baseUrl;
   const keyFile = args["key-file"] || config.keyFile;
@@ -117,7 +119,8 @@ async function main() {
   const steps = Number(args.steps || config.steps || 10);
   if (!Number.isInteger(steps) || steps < 1) throw new Error("--steps must be a positive integer");
 
-  const deciderConfig = { kind: provider === "typesafe" ? "systemone" : "openrouter-decisions", baseUrl, model };
+  const deciderKind = provider === "typesafe" ? "systemone" : provider === "openai-compatible" ? "openai-compatible" : "openrouter-decisions";
+  const deciderConfig = { kind: deciderKind, baseUrl, model };
   if (keyFile) deciderConfig.apiKeyFile = expandHome(keyFile);
   else if (args["env-key"] || config.envKey) {
     const envKey = provider === "typesafe" ? process.env.TYPESAFE_API_KEY : process.env.OPENROUTER_API_KEY;

@@ -351,7 +351,14 @@ export function createOpenAICompatibleDecider(cfg = {}) {
       if (!res.ok) throw new Error(`decider API Error (${res.status}): ${(await res.text()).slice(0, 500)}`);
       const payload = await res.json();
       const { answers, usage } = parseDeciderAnswers(payload, questions);
-      const meta = { kind, model: cfg.model, usage, endpoint: baseUrl };
+      const normUsage = usage
+        ? {
+            ...usage,
+            input_tokens: usage.input_tokens ?? usage.prompt_tokens ?? 0,
+            output_tokens: usage.output_tokens ?? usage.completion_tokens ?? 0,
+          }
+        : null;
+      const meta = { kind, model: cfg.model, usage: normUsage, endpoint: baseUrl };
       if (options.receipt && typeof options.receipt === "object") {
         options.receipt.model = meta.model;
         options.receipt.usage = meta.usage;

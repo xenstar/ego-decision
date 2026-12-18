@@ -1,0 +1,3881 @@
+{
+  "generatedAt": "2026-12-18T20:52:55.216Z",
+  "runs": 5,
+  "steps": 10,
+  "tasks": [
+    "search",
+    "click-chain",
+    "pagination",
+    "form",
+    "new-tab",
+    "select",
+    "read",
+    "multi-step"
+  ],
+  "arms": {
+    "decision": {
+      "runs": 40,
+      "passed": 40,
+      "successRate": 1,
+      "medianWallMsPassed": 3082,
+      "medianWallMsAll": 3082,
+      "totalInputTokens": 150409,
+      "totalOutputTokens": 23913,
+      "totalCostUsd": 0.003158589,
+      "avgDecideMs": 759.125,
+      "model": "typesafe/jev-1.16"
+    },
+    "direct": {
+      "runs": 40,
+      "passed": 40,
+      "successRate": 1,
+      "medianWallMsPassed": 4949,
+      "medianWallMsAll": 4949,
+      "totalInputTokens": 99447,
+      "totalOutputTokens": 1675,
+      "totalCostUsd": 0.010584449999999999,
+      "avgDecideMs": 2393.825,
+      "model": "openai/gpt-4o-mini"
+    }
+  },
+  "results": [
+    {
+      "task": "search",
+      "arm": "decision",
+      "run": 0,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2823,
+      "steps": 2,
+      "reason": "check_passed",
+      "error": null,
+      "url": "http://127.0.0.1:17539/results?q=aurora",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 4940,
+        "output_tokens": 845
+      },
+      "phases": {
+        "observeMs": 7,
+        "decideMs": 800,
+        "executeMs": 421,
+        "verifyMs": 8
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "type_text_submit",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Search the catalog\" 当前值=空",
+          "text": "aurora",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Search\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/",
+          "progressed": false
+        }
+      ],
+      "costUsd": 0.00010374,
+      "stderrTail": "14ms | click → ref=6 | 观测:dom | ⚠️ 执行前守卫拒绝: node_gone\r\n✅ [Ego-Jev] check() 在第 3 步确认目标已达成\r\n阶段耗时: 观测 7ms | 决策 800ms | 执行 421ms | 校验 8ms（合计 1236ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 4940 / output 845\r\n[91 \"ego-goal-41680-1797626857312\" closed]\r\n\r\n"
+    },
+    {
+      "task": "search",
+      "arm": "direct",
+      "run": 0,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3822,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/results?q=aurora",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1627,
+        "output_tokens": 31
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 1552,
+        "executeMs": 704,
+        "verifyMs": 8
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "type_text_submit",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Search the catalog\" 当前值=空",
+          "text": "aurora",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/results?q=aurora",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00026265,
+      "stderrTail": "  └─ [Step 1] 2268ms | type_text_submit → ref=5 \"aurora\" | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 1552ms | 执行 704ms | 校验 8ms（合计 2268ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1627 / output 31\r\n[92 \"ego-goal-65384-1797626860140\" closed]\r\n\r\n"
+    },
+    {
+      "task": "click-chain",
+      "arm": "decision",
+      "run": 0,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3430,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/product/blue-widget",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3997,
+        "output_tokens": 630
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 805,
+        "executeMs": 1030,
+        "verifyMs": 12
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=2",
+          "targetLabel": "link \"Widgets\" 当前值=空 /category/widgets",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/category/widgets",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Blue Widget\" 当前值=空 /product/blue-widget",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/product/blue-widget",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00008393699999999999,
+      "stderrTail": "dom\r\n  └─ [Step 2] 833ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 805ms | 执行 1030ms | 校验 12ms（合计 1853ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3997 / output 630\r\n[93 \"ego-goal-5328-1797626863965\" closed]\r\n\r\n"
+    },
+    {
+      "task": "click-chain",
+      "arm": "direct",
+      "run": 0,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5417,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/product/blue-widget",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2629,
+        "output_tokens": 39
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 2839,
+        "executeMs": 1024,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=2",
+          "targetLabel": "link \"Widgets\" 当前值=空 /category/widgets",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/category/widgets",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Blue Widget\" 当前值=空 /product/blue-widget",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/product/blue-widget",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00041775000000000004,
+      "stderrTail": "lick → ref=2 | 观测:dom\r\n  └─ [Step 2] 2199ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 2839ms | 执行 1024ms | 校验 6ms（合计 3874ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2629 / output 39\r\n[94 \"ego-goal-2608-1797626867411\" closed]\r\n\r\n"
+    },
+    {
+      "task": "pagination",
+      "arm": "decision",
+      "run": 0,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3334,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/item/target-item",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3899,
+        "output_tokens": 590
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 770,
+        "executeMs": 1009,
+        "verifyMs": 18
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "link \"Next\" 当前值=空 /list?page=2",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/list?page=2",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Target Item\" 当前值=空 /item/target-item",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/item/target-item",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000081879,
+      "stderrTail": "om\r\n  └─ [Step 2] 805ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 770ms | 执行 1009ms | 校验 18ms（合计 1802ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3899 / output 590\r\n[95 \"ego-goal-52392-1797626872817\" closed]\r\n\r\n"
+    },
+    {
+      "task": "pagination",
+      "arm": "direct",
+      "run": 0,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5228,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/item/target-item",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2569,
+        "output_tokens": 44
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 2685,
+        "executeMs": 991,
+        "verifyMs": 11
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "link \"Next\" 当前值=空 /list?page=2",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/list?page=2",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Target Item\" 当前值=空 /item/target-item",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/item/target-item",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00041175,
+      "stderrTail": "ick → ref=7 | 观测:dom\r\n  └─ [Step 2] 1604ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 2685ms | 执行 991ms | 校验 11ms（合计 3692ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2569 / output 44\r\n[96 \"ego-goal-58292-1797626876156\" closed]\r\n\r\n"
+    },
+    {
+      "task": "form",
+      "arm": "decision",
+      "run": 0,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 4224,
+      "steps": 3,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 6865,
+        "output_tokens": 1097
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 1114,
+        "executeMs": 1536,
+        "verifyMs": 14
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "type_text",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Name\" 当前值=空",
+          "text": "Ada",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "type_text",
+          "target": "ref=6",
+          "targetLabel": "textbox \"Email\" 当前值=空",
+          "text": "ada@example.com",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "button \"Send message\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000144165,
+      "stderrTail": "\r\n  └─ [Step 3] 819ms | click → ref=7 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 3 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 1114ms | 执行 1536ms | 校验 14ms（合计 2670ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 6865 / output 1097\r\n[97 \"ego-goal-19680-1797626881394\" closed]\r\n\r\n"
+    },
+    {
+      "task": "form",
+      "arm": "direct",
+      "run": 0,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 7157,
+      "steps": 3,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 88
+      },
+      "phases": {
+        "observeMs": 8,
+        "decideMs": 4056,
+        "executeMs": 1540,
+        "verifyMs": 14
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "type_text",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Name\" 当前值=空",
+          "text": "Ada",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "type_text",
+          "target": "ref=6",
+          "targetLabel": "textbox \"Email\" 当前值=空",
+          "text": "ada@example.com",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "button \"Send message\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00073635,
+      "stderrTail": "ample.com\" | 观测:dom\r\n  └─ [Step 3] 1928ms | click → ref=7 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 3 步动作后确认目标已达成\r\n阶段耗时: 观测 8ms | 决策 4056ms | 执行 1540ms | 校验 14ms（合计 5618ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 4557 / output 88\r\n[98 \"ego-goal-47608-1797626885625\" closed]\r\n\r\n"
+    },
+    {
+      "task": "new-tab",
+      "arm": "decision",
+      "run": 0,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2624,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/target",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2060,
+        "output_tokens": 342
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 572,
+        "executeMs": 518,
+        "verifyMs": 5
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=10",
+          "targetLabel": "link \"Target Page\" 当前值=空 /target",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/target",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00004326,
+      "stderrTail": "p2\r\n  └─ [Step 1] 1098ms | click → ref=10 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 572ms | 执行 518ms | 校验 5ms（合计 1098ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2060 / output 342\r\n[99 \"ego-goal-32100-1797626892782\" closed]\r\n\r\n"
+    },
+    {
+      "task": "new-tab",
+      "arm": "direct",
+      "run": 0,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3384,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/target",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1355,
+        "output_tokens": 17
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 1294,
+        "executeMs": 532,
+        "verifyMs": 5
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=10",
+          "targetLabel": "link \"Target Page\" 当前值=空 /target",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/target",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00021345,
+      "stderrTail": " followed new tab p2\r\n  └─ [Step 1] 1837ms | click → ref=10 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 1294ms | 执行 532ms | 校验 5ms（合计 1837ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1355 / output 17\r\n[100 \"ego-goal-8288-1797626895408\" closed]\r\n\r\n"
+    },
+    {
+      "task": "select",
+      "arm": "decision",
+      "run": 0,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2903,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/choice?plan=pro",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 4346,
+        "output_tokens": 662
+      },
+      "phases": {
+        "observeMs": 12,
+        "decideMs": 812,
+        "executeMs": 510,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "select",
+          "target": "ref=5#1",
+          "targetLabel": "combobox \"Choose a plan\" 当前值=\"Free\"",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/plans",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Continue\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/choice?plan=pro",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000091266,
+      "stderrTail": "om\r\n  └─ [Step 2] 832ms | click → ref=6 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 12ms | 决策 812ms | 执行 510ms | 校验 6ms（合计 1340ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 4346 / output 662\r\n[101 \"ego-goal-14548-1797626898799\" closed]\r\n\r\n"
+    },
+    {
+      "task": "select",
+      "arm": "direct",
+      "run": 0,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 4853,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/choice?plan=pro",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2894,
+        "output_tokens": 46
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 2769,
+        "executeMs": 506,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "select",
+          "target": "ref=5#1",
+          "targetLabel": "combobox \"Choose a plan\" 当前值=\"Free\"",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/plans",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Continue\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/choice?plan=pro",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.0004617,
+      "stderrTail": "5#1 = \"Pro\" | 观测:dom\r\n  └─ [Step 2] 1661ms | click → ref=6 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 2769ms | 执行 506ms | 校验 6ms（合计 3286ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2894 / output 46\r\n[102 \"ego-goal-47900-1797626901707\" closed]\r\n\r\n"
+    },
+    {
+      "task": "read",
+      "arm": "decision",
+      "run": 0,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2580,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/article",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2063,
+        "output_tokens": 343
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 515,
+        "executeMs": 516,
+        "verifyMs": 5
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=3",
+          "targetLabel": "link \"Article\" 当前值=空 /article",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/article",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000043323,
+      "stderrTail": "  └─ [Step 1] 1039ms | click → ref=3 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 515ms | 执行 516ms | 校验 5ms（合计 1039ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2063 / output 343\r\n[103 \"ego-goal-47024-1797626906566\" closed]\r\n\r\n"
+    },
+    {
+      "task": "read",
+      "arm": "direct",
+      "run": 0,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3509,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/article",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1358,
+        "output_tokens": 22
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 1427,
+        "executeMs": 508,
+        "verifyMs": 9
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=3",
+          "targetLabel": "link \"Article\" 当前值=空 /article",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/article",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.0002169,
+      "stderrTail": "  └─ [Step 1] 1949ms | click → ref=3 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 1427ms | 执行 508ms | 校验 9ms（合计 1949ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1358 / output 22\r\n[104 \"ego-goal-74164-1797626909149\" closed]\r\n\r\n"
+    },
+    {
+      "task": "multi-step",
+      "arm": "decision",
+      "run": 0,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3422,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/docs/api",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3915,
+        "output_tokens": 612
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 813,
+        "executeMs": 1014,
+        "verifyMs": 8
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=4",
+          "targetLabel": "link \"Docs\" 当前值=空 /docs",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"API Reference\" 当前值=空 /docs/api",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs/api",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000082215,
+      "stderrTail": "om\r\n  └─ [Step 2] 837ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 813ms | 执行 1014ms | 校验 8ms（合计 1839ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3915 / output 612\r\n[105 \"ego-goal-59928-1797626912661\" closed]\r\n\r\n"
+    },
+    {
+      "task": "multi-step",
+      "arm": "direct",
+      "run": 0,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5635,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/docs/api",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2565,
+        "output_tokens": 39
+      },
+      "phases": {
+        "observeMs": 8,
+        "decideMs": 3039,
+        "executeMs": 1003,
+        "verifyMs": 11
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=4",
+          "targetLabel": "link \"Docs\" 当前值=空 /docs",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"API Reference\" 当前值=空 /docs/api",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs/api",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00040815000000000003,
+      "stderrTail": "k → ref=4 | 观测:dom\r\n  └─ [Step 2] 1803ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 8ms | 决策 3039ms | 执行 1003ms | 校验 11ms（合计 4061ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2565 / output 39\r\n[106 \"ego-goal-26824-1797626916089\" closed]\r\n\r\n"
+    },
+    {
+      "task": "search",
+      "arm": "direct",
+      "run": 1,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3851,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/results?q=aurora",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1627,
+        "output_tokens": 31
+      },
+      "phases": {
+        "observeMs": 11,
+        "decideMs": 1730,
+        "executeMs": 515,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "type_text_submit",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Search the catalog\" 当前值=空",
+          "text": "aurora",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/results?q=aurora",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00014745,
+      "stderrTail": "  └─ [Step 1] 2262ms | type_text_submit → ref=5 \"aurora\" | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 11ms | 决策 1730ms | 执行 515ms | 校验 6ms（合计 2262ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1627 / output 31\r\n[107 \"ego-goal-68108-1797626921726\" closed]\r\n\r\n"
+    },
+    {
+      "task": "search",
+      "arm": "decision",
+      "run": 1,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2637,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/results?q=aurora",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2436,
+        "output_tokens": 425
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 488,
+        "executeMs": 527,
+        "verifyMs": 9
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "type_text_submit",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Search the catalog\" 当前值=空",
+          "text": "aurora",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/results?q=aurora",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000051156,
+      "stderrTail": "27ms | type_text_submit → ref=5 \"aurora\" | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 488ms | 执行 527ms | 校验 9ms（合计 1028ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2436 / output 425\r\n[108 \"ego-goal-22500-1797626925580\" closed]\r\n\r\n"
+    },
+    {
+      "task": "click-chain",
+      "arm": "direct",
+      "run": 1,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5212,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/product/blue-widget",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2629,
+        "output_tokens": 39
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 2590,
+        "executeMs": 997,
+        "verifyMs": 8
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=2",
+          "targetLabel": "link \"Widgets\" 当前值=空 /category/widgets",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/category/widgets",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Blue Widget\" 当前值=空 /product/blue-widget",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/product/blue-widget",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00023535,
+      "stderrTail": "ick → ref=2 | 观测:dom\r\n  └─ [Step 2] 1867ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 2590ms | 执行 997ms | 校验 8ms（合计 3600ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2629 / output 39\r\n[109 \"ego-goal-40204-1797626928224\" closed]\r\n\r\n"
+    },
+    {
+      "task": "click-chain",
+      "arm": "decision",
+      "run": 1,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3428,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/product/blue-widget",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3997,
+        "output_tokens": 630
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 806,
+        "executeMs": 1004,
+        "verifyMs": 7
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=2",
+          "targetLabel": "link \"Widgets\" 当前值=空 /category/widgets",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/category/widgets",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Blue Widget\" 当前值=空 /product/blue-widget",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/product/blue-widget",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00008393699999999999,
+      "stderrTail": "om\r\n  └─ [Step 2] 806ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 806ms | 执行 1004ms | 校验 7ms（合计 1822ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3997 / output 630\r\n[110 \"ego-goal-47320-1797626933440\" closed]\r\n\r\n"
+    },
+    {
+      "task": "pagination",
+      "arm": "direct",
+      "run": 1,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5247,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/item/target-item",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2569,
+        "output_tokens": 44
+      },
+      "phases": {
+        "observeMs": 9,
+        "decideMs": 2685,
+        "executeMs": 995,
+        "verifyMs": 12
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "link \"Next\" 当前值=空 /list?page=2",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/list?page=2",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Target Item\" 当前值=空 /item/target-item",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/item/target-item",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00023894999999999998,
+      "stderrTail": "ck → ref=7 | 观测:dom\r\n  └─ [Step 2] 1514ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 9ms | 决策 2685ms | 执行 995ms | 校验 12ms（合计 3701ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2569 / output 44\r\n[111 \"ego-goal-57508-1797626936872\" closed]\r\n\r\n"
+    },
+    {
+      "task": "pagination",
+      "arm": "decision",
+      "run": 1,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3311,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/item/target-item",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3899,
+        "output_tokens": 588
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 744,
+        "executeMs": 1014,
+        "verifyMs": 8
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "link \"Next\" 当前值=空 /list?page=2",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/list?page=2",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Target Item\" 当前值=空 /item/target-item",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/item/target-item",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000081879,
+      "stderrTail": "om\r\n  └─ [Step 2] 781ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 744ms | 执行 1014ms | 校验 8ms（合计 1770ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3899 / output 588\r\n[112 \"ego-goal-58804-1797626942122\" closed]\r\n\r\n"
+    },
+    {
+      "task": "form",
+      "arm": "direct",
+      "run": 1,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 6883,
+      "steps": 3,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 88
+      },
+      "phases": {
+        "observeMs": 7,
+        "decideMs": 3804,
+        "executeMs": 1537,
+        "verifyMs": 11
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "type_text",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Name\" 当前值=空",
+          "text": "Ada",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "type_text",
+          "target": "ref=6",
+          "targetLabel": "textbox \"Email\" 当前值=空",
+          "text": "ada@example.com",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "button \"Send message\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00041955,
+      "stderrTail": "mple.com\" | 观测:dom\r\n  └─ [Step 3] 1818ms | click → ref=7 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 3 步动作后确认目标已达成\r\n阶段耗时: 观测 7ms | 决策 3804ms | 执行 1537ms | 校验 11ms（合计 5359ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 4557 / output 88\r\n[113 \"ego-goal-10472-1797626945441\" closed]\r\n\r\n"
+    },
+    {
+      "task": "form",
+      "arm": "decision",
+      "run": 1,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 4158,
+      "steps": 3,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 6865,
+        "output_tokens": 1097
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 1048,
+        "executeMs": 1535,
+        "verifyMs": 11
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "type_text",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Name\" 当前值=空",
+          "text": "Ada",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "type_text",
+          "target": "ref=6",
+          "targetLabel": "textbox \"Email\" 当前值=空",
+          "text": "ada@example.com",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "button \"Send message\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000144165,
+      "stderrTail": "\n  └─ [Step 3] 781ms | click → ref=7 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 3 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 1048ms | 执行 1535ms | 校验 11ms（合计 2599ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 6865 / output 1097\r\n[114 \"ego-goal-44864-1797626952327\" closed]\r\n\r\n"
+    },
+    {
+      "task": "new-tab",
+      "arm": "direct",
+      "run": 1,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3428,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/target",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1355,
+        "output_tokens": 17
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 1342,
+        "executeMs": 527,
+        "verifyMs": 4
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=10",
+          "targetLabel": "link \"Target Page\" 当前值=空 /target",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/target",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00011745,
+      "stderrTail": "followed new tab p2\r\n  └─ [Step 1] 1877ms | click → ref=10 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 1342ms | 执行 527ms | 校验 4ms（合计 1877ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1355 / output 17\r\n[115 \"ego-goal-44912-1797626956489\" closed]\r\n\r\n"
+    },
+    {
+      "task": "new-tab",
+      "arm": "decision",
+      "run": 1,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2708,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/target",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2060,
+        "output_tokens": 342
+      },
+      "phases": {
+        "observeMs": 8,
+        "decideMs": 507,
+        "executeMs": 543,
+        "verifyMs": 4
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=10",
+          "targetLabel": "link \"Target Page\" 当前值=空 /target",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/target",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00004326,
+      "stderrTail": "2\r\n  └─ [Step 1] 1062ms | click → ref=10 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 8ms | 决策 507ms | 执行 543ms | 校验 4ms（合计 1062ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2060 / output 342\r\n[116 \"ego-goal-10328-1797626959923\" closed]\r\n\r\n"
+    },
+    {
+      "task": "select",
+      "arm": "direct",
+      "run": 1,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 4454,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/choice?plan=pro",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2894,
+        "output_tokens": 46
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 2373,
+        "executeMs": 502,
+        "verifyMs": 7
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "select",
+          "target": "ref=5#1",
+          "targetLabel": "combobox \"Choose a plan\" 当前值=\"Free\"",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/plans",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Continue\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/choice?plan=pro",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.0002601,
+      "stderrTail": "5#1 = \"Pro\" | 观测:dom\r\n  └─ [Step 2] 1694ms | click → ref=6 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 2373ms | 执行 502ms | 校验 7ms（合计 2886ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2894 / output 46\r\n[117 \"ego-goal-38952-1797626962656\" closed]\r\n\r\n"
+    },
+    {
+      "task": "select",
+      "arm": "decision",
+      "run": 1,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2890,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/choice?plan=pro",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 4346,
+        "output_tokens": 662
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 772,
+        "executeMs": 512,
+        "verifyMs": 9
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "select",
+          "target": "ref=5#1",
+          "targetLabel": "combobox \"Choose a plan\" 当前值=\"Free\"",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/plans",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Continue\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/choice?plan=pro",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000091266,
+      "stderrTail": ":dom\r\n  └─ [Step 2] 801ms | click → ref=6 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 772ms | 执行 512ms | 校验 9ms（合计 1298ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 4346 / output 662\r\n[118 \"ego-goal-2584-1797626967107\" closed]\r\n\r\n"
+    },
+    {
+      "task": "read",
+      "arm": "direct",
+      "run": 1,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3284,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/article",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1358,
+        "output_tokens": 22
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 1286,
+        "executeMs": 495,
+        "verifyMs": 8
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=3",
+          "targetLabel": "link \"Article\" 当前值=空 /article",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/article",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.0001209,
+      "stderrTail": "  └─ [Step 1] 1792ms | click → ref=3 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 1286ms | 执行 495ms | 校验 8ms（合计 1792ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1358 / output 22\r\n[119 \"ego-goal-59292-1797626970004\" closed]\r\n\r\n"
+    },
+    {
+      "task": "read",
+      "arm": "decision",
+      "run": 1,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2487,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/article",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2063,
+        "output_tokens": 343
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 460,
+        "executeMs": 515,
+        "verifyMs": 4
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=3",
+          "targetLabel": "link \"Article\" 当前值=空 /article",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/article",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000043323,
+      "stderrTail": "  └─ [Step 1] 982ms | click → ref=3 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 460ms | 执行 515ms | 校验 4ms（合计 982ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2063 / output 343\r\n[120 \"ego-goal-56164-1797626973292\" closed]\r\n\r\n"
+    },
+    {
+      "task": "multi-step",
+      "arm": "direct",
+      "run": 1,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 4956,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/docs/api",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2565,
+        "output_tokens": 44
+      },
+      "phases": {
+        "observeMs": 11,
+        "decideMs": 2449,
+        "executeMs": 998,
+        "verifyMs": 7
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=4",
+          "targetLabel": "link \"Docs\" 当前值=空 /docs",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"API Reference\" 当前值=空 /docs/api",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs/api",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00022875,
+      "stderrTail": "ck → ref=4 | 观测:dom\r\n  └─ [Step 2] 1718ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 11ms | 决策 2449ms | 执行 998ms | 校验 7ms（合计 3465ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2565 / output 44\r\n[121 \"ego-goal-30368-1797626975783\" closed]\r\n\r\n"
+    },
+    {
+      "task": "multi-step",
+      "arm": "decision",
+      "run": 1,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3312,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/docs/api",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3915,
+        "output_tokens": 612
+      },
+      "phases": {
+        "observeMs": 7,
+        "decideMs": 787,
+        "executeMs": 1010,
+        "verifyMs": 7
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=4",
+          "targetLabel": "link \"Docs\" 当前值=空 /docs",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"API Reference\" 当前值=空 /docs/api",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs/api",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000082215,
+      "stderrTail": "om\r\n  └─ [Step 2] 815ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 7ms | 决策 787ms | 执行 1010ms | 校验 7ms（合计 1811ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3915 / output 612\r\n[122 \"ego-goal-66120-1797626980744\" closed]\r\n\r\n"
+    },
+    {
+      "task": "search",
+      "arm": "decision",
+      "run": 2,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2533,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/results?q=aurora",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2436,
+        "output_tokens": 425
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 485,
+        "executeMs": 473,
+        "verifyMs": 4
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "type_text_submit",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Search the catalog\" 当前值=空",
+          "text": "aurora",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/results?q=aurora",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000051156,
+      "stderrTail": "965ms | type_text_submit → ref=5 \"aurora\" | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 485ms | 执行 473ms | 校验 4ms（合计 965ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2436 / output 425\r\n[123 \"ego-goal-37860-1797626984058\" closed]\r\n\r\n"
+    },
+    {
+      "task": "search",
+      "arm": "direct",
+      "run": 2,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3745,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/results?q=aurora",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1627,
+        "output_tokens": 31
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 1646,
+        "executeMs": 596,
+        "verifyMs": 4
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "type_text_submit",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Search the catalog\" 当前值=空",
+          "text": "aurora",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/results?q=aurora",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00026265,
+      "stderrTail": "  └─ [Step 1] 2249ms | type_text_submit → ref=5 \"aurora\" | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 1646ms | 执行 596ms | 校验 4ms（合计 2249ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1627 / output 31\r\n[124 \"ego-goal-39676-1797626986599\" closed]\r\n\r\n"
+    },
+    {
+      "task": "click-chain",
+      "arm": "decision",
+      "run": 2,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3307,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/product/blue-widget",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3997,
+        "output_tokens": 630
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 787,
+        "executeMs": 1007,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=2",
+          "targetLabel": "link \"Widgets\" 当前值=空 /category/widgets",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/category/widgets",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Blue Widget\" 当前值=空 /product/blue-widget",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/product/blue-widget",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00008393699999999999,
+      "stderrTail": "om\r\n  └─ [Step 2] 802ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 787ms | 执行 1007ms | 校验 6ms（合计 1805ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3997 / output 630\r\n[125 \"ego-goal-21092-1797626990343\" closed]\r\n\r\n"
+    },
+    {
+      "task": "click-chain",
+      "arm": "direct",
+      "run": 2,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 4942,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/product/blue-widget",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2629,
+        "output_tokens": 39
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 2416,
+        "executeMs": 987,
+        "verifyMs": 7
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=2",
+          "targetLabel": "link \"Widgets\" 当前值=空 /category/widgets",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/category/widgets",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Blue Widget\" 当前值=空 /product/blue-widget",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/product/blue-widget",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00023535,
+      "stderrTail": "ick → ref=2 | 观测:dom\r\n  └─ [Step 2] 1816ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 2416ms | 执行 987ms | 校验 7ms（合计 3415ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2629 / output 39\r\n[126 \"ego-goal-68724-1797626993656\" closed]\r\n\r\n"
+    },
+    {
+      "task": "pagination",
+      "arm": "decision",
+      "run": 2,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3305,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/item/target-item",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3899,
+        "output_tokens": 588
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 817,
+        "executeMs": 1026,
+        "verifyMs": 10
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "link \"Next\" 当前值=空 /list?page=2",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/list?page=2",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Target Item\" 当前值=空 /item/target-item",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/item/target-item",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000081879,
+      "stderrTail": "m\r\n  └─ [Step 2] 832ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 817ms | 执行 1026ms | 校验 10ms（合计 1858ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3899 / output 588\r\n[127 \"ego-goal-60032-1797626998598\" closed]\r\n\r\n"
+    },
+    {
+      "task": "pagination",
+      "arm": "direct",
+      "run": 2,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5144,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/item/target-item",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2569,
+        "output_tokens": 42
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 2591,
+        "executeMs": 1030,
+        "verifyMs": 10
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "link \"Next\" 当前值=空 /list?page=2",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/list?page=2",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Target Item\" 当前值=空 /item/target-item",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/item/target-item",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00023775,
+      "stderrTail": "k → ref=7 | 观测:dom\r\n  └─ [Step 2] 1579ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 2591ms | 执行 1030ms | 校验 10ms（合计 3636ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2569 / output 42\r\n[128 \"ego-goal-47168-1797627001907\" closed]\r\n\r\n"
+    },
+    {
+      "task": "form",
+      "arm": "decision",
+      "run": 2,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 4140,
+      "steps": 3,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 6865,
+        "output_tokens": 1095
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 1067,
+        "executeMs": 1562,
+        "verifyMs": 9
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "type_text",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Name\" 当前值=空",
+          "text": "Ada",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "type_text",
+          "target": "ref=6",
+          "targetLabel": "textbox \"Email\" 当前值=空",
+          "text": "ada@example.com",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "button \"Send message\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000144165,
+      "stderrTail": "\r\n  └─ [Step 3] 818ms | click → ref=7 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 3 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 1067ms | 执行 1562ms | 校验 9ms（合计 2643ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 6865 / output 1095\r\n[129 \"ego-goal-27240-1797627007059\" closed]\r\n\r\n"
+    },
+    {
+      "task": "form",
+      "arm": "direct",
+      "run": 2,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 7052,
+      "steps": 3,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 88
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 3962,
+        "executeMs": 1566,
+        "verifyMs": 10
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "type_text",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Name\" 当前值=空",
+          "text": "Ada",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "type_text",
+          "target": "ref=6",
+          "targetLabel": "textbox \"Email\" 当前值=空",
+          "text": "ada@example.com",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "button \"Send message\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00041955,
+      "stderrTail": "mple.com\" | 观测:dom\r\n  └─ [Step 3] 1701ms | click → ref=7 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 3 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 3962ms | 执行 1566ms | 校验 10ms（合计 5544ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 4557 / output 88\r\n[130 \"ego-goal-17264-1797627011209\" closed]\r\n\r\n"
+    },
+    {
+      "task": "new-tab",
+      "arm": "decision",
+      "run": 2,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2655,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/target",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2060,
+        "output_tokens": 342
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 515,
+        "executeMs": 544,
+        "verifyMs": 5
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=10",
+          "targetLabel": "link \"Target Page\" 当前值=空 /target",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/target",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00004326,
+      "stderrTail": "2\r\n  └─ [Step 1] 1068ms | click → ref=10 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 515ms | 执行 544ms | 校验 5ms（合计 1068ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2060 / output 342\r\n[131 \"ego-goal-72744-1797627018263\" closed]\r\n\r\n"
+    },
+    {
+      "task": "new-tab",
+      "arm": "direct",
+      "run": 2,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3345,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/target",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1355,
+        "output_tokens": 17
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 1188,
+        "executeMs": 545,
+        "verifyMs": 5
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=10",
+          "targetLabel": "link \"Target Page\" 当前值=空 /target",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/target",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00011745,
+      "stderrTail": " followed new tab p2\r\n  └─ [Step 1] 1741ms | click → ref=10 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 1188ms | 执行 545ms | 校验 5ms（合计 1741ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1355 / output 17\r\n[132 \"ego-goal-5700-1797627020925\" closed]\r\n\r\n"
+    },
+    {
+      "task": "select",
+      "arm": "decision",
+      "run": 2,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2793,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/choice?plan=pro",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 4346,
+        "output_tokens": 662
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 738,
+        "executeMs": 501,
+        "verifyMs": 4
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "select",
+          "target": "ref=5#1",
+          "targetLabel": "combobox \"Choose a plan\" 当前值=\"Free\"",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/plans",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Continue\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/choice?plan=pro",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000091266,
+      "stderrTail": "dom\r\n  └─ [Step 2] 771ms | click → ref=6 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 738ms | 执行 501ms | 校验 4ms（合计 1249ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 4346 / output 662\r\n[133 \"ego-goal-20624-1797627024272\" closed]\r\n\r\n"
+    },
+    {
+      "task": "select",
+      "arm": "direct",
+      "run": 2,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5003,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/choice?plan=pro",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2894,
+        "output_tokens": 48
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 2931,
+        "executeMs": 513,
+        "verifyMs": 9
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "select",
+          "target": "ref=5#1",
+          "targetLabel": "combobox \"Choose a plan\" 当前值=\"Free\"",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/plans",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Continue\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/choice?plan=pro",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.0002613,
+      "stderrTail": "5#1 = \"Pro\" | 观测:dom\r\n  └─ [Step 2] 1881ms | click → ref=6 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 2931ms | 执行 513ms | 校验 9ms（合计 3458ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2894 / output 48\r\n[134 \"ego-goal-18436-1797627027071\" closed]\r\n\r\n"
+    },
+    {
+      "task": "read",
+      "arm": "decision",
+      "run": 2,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2538,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/article",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2063,
+        "output_tokens": 343
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 485,
+        "executeMs": 520,
+        "verifyMs": 4
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=3",
+          "targetLabel": "link \"Article\" 当前值=空 /article",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/article",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000043323,
+      "stderrTail": "  └─ [Step 1] 1012ms | click → ref=3 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 485ms | 执行 520ms | 校验 4ms（合计 1012ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2063 / output 343\r\n[135 \"ego-goal-63608-1797627032074\" closed]\r\n\r\n"
+    },
+    {
+      "task": "read",
+      "arm": "direct",
+      "run": 2,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3391,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/article",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1358,
+        "output_tokens": 22
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 1371,
+        "executeMs": 504,
+        "verifyMs": 11
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=3",
+          "targetLabel": "link \"Article\" 当前值=空 /article",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/article",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.0001209,
+      "stderrTail": "  └─ [Step 1] 1889ms | click → ref=3 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 1371ms | 执行 504ms | 校验 11ms（合计 1889ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1358 / output 22\r\n[136 \"ego-goal-61404-1797627034613\" closed]\r\n\r\n"
+    },
+    {
+      "task": "multi-step",
+      "arm": "decision",
+      "run": 2,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3370,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/docs/api",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3915,
+        "output_tokens": 612
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 791,
+        "executeMs": 1036,
+        "verifyMs": 13
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=4",
+          "targetLabel": "link \"Docs\" 当前值=空 /docs",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"API Reference\" 当前值=空 /docs/api",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs/api",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000082215,
+      "stderrTail": "m\r\n  └─ [Step 2] 822ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 791ms | 执行 1036ms | 校验 13ms（合计 1845ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3915 / output 612\r\n[137 \"ego-goal-47756-1797627038009\" closed]\r\n\r\n"
+    },
+    {
+      "task": "multi-step",
+      "arm": "direct",
+      "run": 2,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5384,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/docs/api",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2565,
+        "output_tokens": 39
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 2782,
+        "executeMs": 1001,
+        "verifyMs": 9
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=4",
+          "targetLabel": "link \"Docs\" 当前值=空 /docs",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"API Reference\" 当前值=空 /docs/api",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs/api",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00022574999999999998,
+      "stderrTail": "ck → ref=4 | 观测:dom\r\n  └─ [Step 2] 1790ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 2782ms | 执行 1001ms | 校验 9ms（合计 3798ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2565 / output 39\r\n[138 \"ego-goal-19952-1797627041389\" closed]\r\n\r\n"
+    },
+    {
+      "task": "search",
+      "arm": "direct",
+      "run": 3,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3917,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/results?q=aurora",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1627,
+        "output_tokens": 31
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 1811,
+        "executeMs": 449,
+        "verifyMs": 4
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "type_text_submit",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Search the catalog\" 当前值=空",
+          "text": "aurora",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/",
+          "progressed": false
+        }
+      ],
+      "costUsd": 0.00014745,
+      "stderrTail": "  └─ [Step 1] 2268ms | type_text_submit → ref=5 \"aurora\" | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 1811ms | 执行 449ms | 校验 4ms（合计 2268ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1627 / output 31\r\n[139 \"ego-goal-73740-1797627046774\" closed]\r\n\r\n"
+    },
+    {
+      "task": "search",
+      "arm": "decision",
+      "run": 3,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2784,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/results?q=aurora",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2436,
+        "output_tokens": 425
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 524,
+        "executeMs": 642,
+        "verifyMs": 3
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "type_text_submit",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Search the catalog\" 当前值=空",
+          "text": "aurora",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/results?q=aurora",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000051156,
+      "stderrTail": "73ms | type_text_submit → ref=5 \"aurora\" | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 524ms | 执行 642ms | 校验 3ms（合计 1173ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2436 / output 425\r\n[140 \"ego-goal-38688-1797627050696\" closed]\r\n\r\n"
+    },
+    {
+      "task": "click-chain",
+      "arm": "direct",
+      "run": 3,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 4933,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/product/blue-widget",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2629,
+        "output_tokens": 39
+      },
+      "phases": {
+        "observeMs": 10,
+        "decideMs": 2399,
+        "executeMs": 994,
+        "verifyMs": 5
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=2",
+          "targetLabel": "link \"Widgets\" 当前值=空 /category/widgets",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/category/widgets",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Blue Widget\" 当前值=空 /product/blue-widget",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/product/blue-widget",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00023535,
+      "stderrTail": "ck → ref=2 | 观测:dom\r\n  └─ [Step 2] 1676ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 10ms | 决策 2399ms | 执行 994ms | 校验 5ms（合计 3408ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2629 / output 39\r\n[141 \"ego-goal-34004-1797627053480\" closed]\r\n\r\n"
+    },
+    {
+      "task": "click-chain",
+      "arm": "decision",
+      "run": 3,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3394,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/product/blue-widget",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3997,
+        "output_tokens": 630
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 878,
+        "executeMs": 1009,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=2",
+          "targetLabel": "link \"Widgets\" 当前值=空 /category/widgets",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/category/widgets",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Blue Widget\" 当前值=空 /product/blue-widget",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/product/blue-widget",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00008393699999999999,
+      "stderrTail": "om\r\n  └─ [Step 2] 810ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 878ms | 执行 1009ms | 校验 6ms（合计 1898ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3997 / output 630\r\n[142 \"ego-goal-36384-1797627058414\" closed]\r\n\r\n"
+    },
+    {
+      "task": "pagination",
+      "arm": "direct",
+      "run": 3,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5169,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/item/target-item",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2569,
+        "output_tokens": 44
+      },
+      "phases": {
+        "observeMs": 11,
+        "decideMs": 2603,
+        "executeMs": 1023,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "link \"Next\" 当前值=空 /list?page=2",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/list?page=2",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Target Item\" 当前值=空 /item/target-item",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/item/target-item",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00023894999999999998,
+      "stderrTail": "k → ref=7 | 观测:dom\r\n  └─ [Step 2] 1394ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 11ms | 决策 2603ms | 执行 1023ms | 校验 6ms（合计 3643ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2569 / output 44\r\n[143 \"ego-goal-73036-1797627061816\" closed]\r\n\r\n"
+    },
+    {
+      "task": "pagination",
+      "arm": "decision",
+      "run": 3,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3407,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/item/target-item",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3899,
+        "output_tokens": 588
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 815,
+        "executeMs": 997,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "link \"Next\" 当前值=空 /list?page=2",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/list?page=2",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Target Item\" 当前值=空 /item/target-item",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/item/target-item",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000081879,
+      "stderrTail": "dom\r\n  └─ [Step 2] 819ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 815ms | 执行 997ms | 校验 6ms（合计 1822ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3899 / output 588\r\n[144 \"ego-goal-65976-1797627066993\" closed]\r\n\r\n"
+    },
+    {
+      "task": "form",
+      "arm": "direct",
+      "run": 3,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 6762,
+      "steps": 3,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 88
+      },
+      "phases": {
+        "observeMs": 7,
+        "decideMs": 3678,
+        "executeMs": 1557,
+        "verifyMs": 26
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "type_text",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Name\" 当前值=空",
+          "text": "Ada",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "type_text",
+          "target": "ref=6",
+          "targetLabel": "textbox \"Email\" 当前值=空",
+          "text": "ada@example.com",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "button \"Send message\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00041955,
+      "stderrTail": "mple.com\" | 观测:dom\r\n  └─ [Step 3] 1797ms | click → ref=7 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 3 步动作后确认目标已达成\r\n阶段耗时: 观测 7ms | 决策 3678ms | 执行 1557ms | 校验 26ms（合计 5268ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 4557 / output 88\r\n[145 \"ego-goal-68272-1797627070404\" closed]\r\n\r\n"
+    },
+    {
+      "task": "form",
+      "arm": "decision",
+      "run": 3,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 4353,
+      "steps": 3,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 6865,
+        "output_tokens": 1095
+      },
+      "phases": {
+        "observeMs": 15,
+        "decideMs": 1203,
+        "executeMs": 1583,
+        "verifyMs": 14
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "type_text",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Name\" 当前值=空",
+          "text": "Ada",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "type_text",
+          "target": "ref=6",
+          "targetLabel": "textbox \"Email\" 当前值=空",
+          "text": "ada@example.com",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "button \"Send message\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000144165,
+      "stderrTail": "  └─ [Step 3] 923ms | click → ref=7 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 3 步动作后确认目标已达成\r\n阶段耗时: 观测 15ms | 决策 1203ms | 执行 1583ms | 校验 14ms（合计 2815ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 6865 / output 1095\r\n[146 \"ego-goal-39164-1797627077170\" closed]\r\n\r\n"
+    },
+    {
+      "task": "new-tab",
+      "arm": "direct",
+      "run": 3,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3192,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/target",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1355,
+        "output_tokens": 17
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 1120,
+        "executeMs": 521,
+        "verifyMs": 9
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=10",
+          "targetLabel": "link \"Target Page\" 当前值=空 /target",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/target",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00011745,
+      "stderrTail": "followed new tab p2\r\n  └─ [Step 1] 1653ms | click → ref=10 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 1120ms | 执行 521ms | 校验 9ms（合计 1653ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1355 / output 17\r\n[147 \"ego-goal-10144-1797627081527\" closed]\r\n\r\n"
+    },
+    {
+      "task": "new-tab",
+      "arm": "decision",
+      "run": 3,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2534,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/target",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2060,
+        "output_tokens": 342
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 490,
+        "executeMs": 520,
+        "verifyMs": 4
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=10",
+          "targetLabel": "link \"Target Page\" 当前值=空 /target",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/target",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00004326,
+      "stderrTail": "2\r\n  └─ [Step 1] 1018ms | click → ref=10 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 490ms | 执行 520ms | 校验 4ms（合计 1018ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2060 / output 342\r\n[148 \"ego-goal-43208-1797627084726\" closed]\r\n\r\n"
+    },
+    {
+      "task": "select",
+      "arm": "direct",
+      "run": 3,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5030,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/choice?plan=pro",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2894,
+        "output_tokens": 48
+      },
+      "phases": {
+        "observeMs": 5,
+        "decideMs": 2971,
+        "executeMs": 507,
+        "verifyMs": 5
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "select",
+          "target": "ref=5#1",
+          "targetLabel": "combobox \"Choose a plan\" 当前值=\"Free\"",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/plans",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Continue\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/choice?plan=pro",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.0002613,
+      "stderrTail": "5#1 = \"Pro\" | 观测:dom\r\n  └─ [Step 2] 1881ms | click → ref=6 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 5ms | 决策 2971ms | 执行 507ms | 校验 5ms（合计 3488ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2894 / output 48\r\n[149 \"ego-goal-68444-1797627087269\" closed]\r\n\r\n"
+    },
+    {
+      "task": "select",
+      "arm": "decision",
+      "run": 3,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2819,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/choice?plan=pro",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 4346,
+        "output_tokens": 662
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 784,
+        "executeMs": 505,
+        "verifyMs": 8
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "select",
+          "target": "ref=5#1",
+          "targetLabel": "combobox \"Choose a plan\" 当前值=\"Free\"",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/plans",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Continue\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/choice?plan=pro",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000091266,
+      "stderrTail": "dom\r\n  └─ [Step 2] 804ms | click → ref=6 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 784ms | 执行 505ms | 校验 8ms（合计 1301ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 4346 / output 662\r\n[150 \"ego-goal-26464-1797627092309\" closed]\r\n\r\n"
+    },
+    {
+      "task": "read",
+      "arm": "direct",
+      "run": 3,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3542,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/article",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1358,
+        "output_tokens": 22
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 1535,
+        "executeMs": 497,
+        "verifyMs": 4
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=3",
+          "targetLabel": "link \"Article\" 当前值=空 /article",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/article",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.0001209,
+      "stderrTail": "  └─ [Step 1] 2039ms | click → ref=3 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 1535ms | 执行 497ms | 校验 4ms（合计 2039ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1358 / output 22\r\n[151 \"ego-goal-38584-1797627095124\" closed]\r\n\r\n"
+    },
+    {
+      "task": "read",
+      "arm": "decision",
+      "run": 3,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2583,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/article",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2063,
+        "output_tokens": 343
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 517,
+        "executeMs": 508,
+        "verifyMs": 5
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=3",
+          "targetLabel": "link \"Article\" 当前值=空 /article",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/article",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000043323,
+      "stderrTail": "  └─ [Step 1] 1033ms | click → ref=3 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 517ms | 执行 508ms | 校验 5ms（合计 1033ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2063 / output 343\r\n[152 \"ego-goal-7508-1797627098666\" closed]\r\n\r\n"
+    },
+    {
+      "task": "multi-step",
+      "arm": "direct",
+      "run": 3,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5102,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/docs/api",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2565,
+        "output_tokens": 44
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 2570,
+        "executeMs": 998,
+        "verifyMs": 12
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=4",
+          "targetLabel": "link \"Docs\" 当前值=空 /docs",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"API Reference\" 当前值=空 /docs/api",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs/api",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00022875,
+      "stderrTail": "ck → ref=4 | 观测:dom\r\n  └─ [Step 2] 1750ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 2570ms | 执行 998ms | 校验 12ms（合计 3586ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2565 / output 44\r\n[153 \"ego-goal-19932-1797627101254\" closed]\r\n\r\n"
+    },
+    {
+      "task": "multi-step",
+      "arm": "decision",
+      "run": 3,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3249,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/docs/api",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3915,
+        "output_tokens": 612
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 755,
+        "executeMs": 990,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=4",
+          "targetLabel": "link \"Docs\" 当前值=空 /docs",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"API Reference\" 当前值=空 /docs/api",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs/api",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000082215,
+      "stderrTail": "dom\r\n  └─ [Step 2] 770ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 755ms | 执行 990ms | 校验 6ms（合计 1757ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3915 / output 612\r\n[154 \"ego-goal-34564-1797627106361\" closed]\r\n\r\n"
+    },
+    {
+      "task": "search",
+      "arm": "decision",
+      "run": 4,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2649,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/results?q=aurora",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2436,
+        "output_tokens": 425
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 523,
+        "executeMs": 451,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "type_text_submit",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Search the catalog\" 当前值=空",
+          "text": "aurora",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/",
+          "progressed": false
+        }
+      ],
+      "costUsd": 0.000051156,
+      "stderrTail": "983ms | type_text_submit → ref=5 \"aurora\" | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 523ms | 执行 451ms | 校验 6ms（合计 984ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2436 / output 425\r\n[155 \"ego-goal-30576-1797627109666\" closed]\r\n\r\n"
+    },
+    {
+      "task": "search",
+      "arm": "direct",
+      "run": 4,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 4872,
+      "steps": 2,
+      "reason": "check_passed",
+      "error": null,
+      "url": "http://127.0.0.1:17539/results?q=aurora",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3304,
+        "output_tokens": 59
+      },
+      "phases": {
+        "observeMs": 4,
+        "decideMs": 2887,
+        "executeMs": 436,
+        "verifyMs": 17
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "type_text_submit",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Search the catalog\" 当前值=空",
+          "text": "aurora",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Search\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/",
+          "progressed": false
+        }
+      ],
+      "costUsd": 0.0004158,
+      "stderrTail": "  └─ [Step 2] 1464ms | click → ref=6 | 观测:dom | ⚠️ 执行前守卫拒绝: node_gone\r\n✅ [Ego-Jev] check() 在第 3 步确认目标已达成\r\n阶段耗时: 观测 4ms | 决策 2887ms | 执行 436ms | 校验 17ms（合计 3344ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 3304 / output 59\r\n[156 \"ego-goal-46676-1797627112278\" closed]\r\n\r\n"
+    },
+    {
+      "task": "click-chain",
+      "arm": "decision",
+      "run": 4,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3586,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/product/blue-widget",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3997,
+        "output_tokens": 630
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 961,
+        "executeMs": 1030,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=2",
+          "targetLabel": "link \"Widgets\" 当前值=空 /category/widgets",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/category/widgets",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Blue Widget\" 当前值=空 /product/blue-widget",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/product/blue-widget",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00008393699999999999,
+      "stderrTail": "om\r\n  └─ [Step 2] 851ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 961ms | 执行 1030ms | 校验 6ms（合计 2003ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3997 / output 630\r\n[157 \"ego-goal-20320-1797627117158\" closed]\r\n\r\n"
+    },
+    {
+      "task": "click-chain",
+      "arm": "direct",
+      "run": 4,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5063,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/product/blue-widget",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2629,
+        "output_tokens": 39
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 2469,
+        "executeMs": 1023,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=2",
+          "targetLabel": "link \"Widgets\" 当前值=空 /category/widgets",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/category/widgets",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Blue Widget\" 当前值=空 /product/blue-widget",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/product/blue-widget",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00023535,
+      "stderrTail": "ck → ref=2 | 观测:dom\r\n  └─ [Step 2] 1888ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 2469ms | 执行 1023ms | 校验 6ms（合计 3504ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2629 / output 39\r\n[158 \"ego-goal-50912-1797627120740\" closed]\r\n\r\n"
+    },
+    {
+      "task": "pagination",
+      "arm": "decision",
+      "run": 4,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3371,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/item/target-item",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3899,
+        "output_tokens": 588
+      },
+      "phases": {
+        "observeMs": 12,
+        "decideMs": 812,
+        "executeMs": 1028,
+        "verifyMs": 19
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "link \"Next\" 当前值=空 /list?page=2",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/list?page=2",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Target Item\" 当前值=空 /item/target-item",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/item/target-item",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000081879,
+      "stderrTail": "\r\n  └─ [Step 2] 819ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 12ms | 决策 812ms | 执行 1028ms | 校验 19ms（合计 1871ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3899 / output 588\r\n[159 \"ego-goal-58912-1797627125807\" closed]\r\n\r\n"
+    },
+    {
+      "task": "pagination",
+      "arm": "direct",
+      "run": 4,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5159,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/item/target-item",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2569,
+        "output_tokens": 44
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 2530,
+        "executeMs": 1026,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "link \"Next\" 当前值=空 /list?page=2",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/list?page=2",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"Target Item\" 当前值=空 /item/target-item",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/item/target-item",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00023894999999999998,
+      "stderrTail": "ck → ref=7 | 观测:dom\r\n  └─ [Step 2] 1650ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 2530ms | 执行 1026ms | 校验 6ms（合计 3568ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2569 / output 44\r\n[160 \"ego-goal-68128-1797627129182\" closed]\r\n\r\n"
+    },
+    {
+      "task": "form",
+      "arm": "decision",
+      "run": 4,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5230,
+      "steps": 3,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 6865,
+        "output_tokens": 1097
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 2057,
+        "executeMs": 1591,
+        "verifyMs": 15
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "type_text",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Name\" 当前值=空",
+          "text": "Ada",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "type_text",
+          "target": "ref=6",
+          "targetLabel": "textbox \"Email\" 当前值=空",
+          "text": "ada@example.com",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "button \"Send message\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000144165,
+      "stderrTail": "\n  └─ [Step 3] 835ms | click → ref=7 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 3 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 2057ms | 执行 1591ms | 校验 15ms（合计 3669ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 6865 / output 1097\r\n[161 \"ego-goal-53368-1797627134346\" closed]\r\n\r\n"
+    },
+    {
+      "task": "form",
+      "arm": "direct",
+      "run": 4,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 7346,
+      "steps": 3,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 4557,
+        "output_tokens": 88
+      },
+      "phases": {
+        "observeMs": 8,
+        "decideMs": 4083,
+        "executeMs": 1533,
+        "verifyMs": 8
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "type_text",
+          "target": "ref=5",
+          "targetLabel": "textbox \"Name\" 当前值=空",
+          "text": "Ada",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "type_text",
+          "target": "ref=6",
+          "targetLabel": "textbox \"Email\" 当前值=空",
+          "text": "ada@example.com",
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/contact",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=7",
+          "targetLabel": "button \"Send message\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/thanks?name=Ada&email=ada%40example.com",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00041955,
+      "stderrTail": "ample.com\" | 观测:dom\r\n  └─ [Step 3] 1853ms | click → ref=7 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 3 步动作后确认目标已达成\r\n阶段耗时: 观测 8ms | 决策 4083ms | 执行 1533ms | 校验 8ms（合计 5632ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 4557 / output 88\r\n[162 \"ego-goal-19316-1797627139585\" closed]\r\n\r\n"
+    },
+    {
+      "task": "new-tab",
+      "arm": "decision",
+      "run": 4,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2553,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/target",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2060,
+        "output_tokens": 342
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 478,
+        "executeMs": 538,
+        "verifyMs": 10
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=10",
+          "targetLabel": "link \"Target Page\" 当前值=空 /target",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/target",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00004326,
+      "stderrTail": "\r\n  └─ [Step 1] 1029ms | click → ref=10 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 478ms | 执行 538ms | 校验 10ms（合计 1029ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2060 / output 342\r\n[163 \"ego-goal-61388-1797627146931\" closed]\r\n\r\n"
+    },
+    {
+      "task": "new-tab",
+      "arm": "direct",
+      "run": 4,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3435,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/target",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1355,
+        "output_tokens": 17
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 1329,
+        "executeMs": 524,
+        "verifyMs": 9
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=10",
+          "targetLabel": "link \"Target Page\" 当前值=空 /target",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/target",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00011745,
+      "stderrTail": "followed new tab p2\r\n  └─ [Step 1] 1865ms | click → ref=10 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 1329ms | 执行 524ms | 校验 9ms（合计 1865ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1355 / output 17\r\n[164 \"ego-goal-68464-1797627149493\" closed]\r\n\r\n"
+    },
+    {
+      "task": "select",
+      "arm": "decision",
+      "run": 4,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2915,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/choice?plan=pro",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 4346,
+        "output_tokens": 662
+      },
+      "phases": {
+        "observeMs": 8,
+        "decideMs": 847,
+        "executeMs": 493,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "select",
+          "target": "ref=5#1",
+          "targetLabel": "combobox \"Choose a plan\" 当前值=\"Free\"",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/plans",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Continue\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/choice?plan=pro",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000091266,
+      "stderrTail": "dom\r\n  └─ [Step 2] 802ms | click → ref=6 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 8ms | 决策 847ms | 执行 493ms | 校验 6ms（合计 1354ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 4346 / output 662\r\n[165 \"ego-goal-27996-1797627152935\" closed]\r\n\r\n"
+    },
+    {
+      "task": "select",
+      "arm": "direct",
+      "run": 4,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 4710,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/choice?plan=pro",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2894,
+        "output_tokens": 46
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 2671,
+        "executeMs": 502,
+        "verifyMs": 15
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "select",
+          "target": "ref=5#1",
+          "targetLabel": "combobox \"Choose a plan\" 当前值=\"Free\"",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/plans",
+          "progressed": false
+        },
+        {
+          "action": "click",
+          "target": "ref=6",
+          "targetLabel": "button \"Continue\" 当前值=空",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/choice?plan=pro",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.0002601,
+      "stderrTail": "#1 = \"Pro\" | 观测:dom\r\n  └─ [Step 2] 1658ms | click → ref=6 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 2671ms | 执行 502ms | 校验 15ms（合计 3194ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2894 / output 46\r\n[166 \"ego-goal-51412-1797627155846\" closed]\r\n\r\n"
+    },
+    {
+      "task": "read",
+      "arm": "decision",
+      "run": 4,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 2516,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/article",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2063,
+        "output_tokens": 343
+      },
+      "phases": {
+        "observeMs": 3,
+        "decideMs": 481,
+        "executeMs": 506,
+        "verifyMs": 3
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=3",
+          "targetLabel": "link \"Article\" 当前值=空 /article",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/article",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000043323,
+      "stderrTail": "  └─ [Step 1] 993ms | click → ref=3 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 3ms | 决策 481ms | 执行 506ms | 校验 3ms（合计 993ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 2063 / output 343\r\n[167 \"ego-goal-52676-1797627160570\" closed]\r\n\r\n"
+    },
+    {
+      "task": "read",
+      "arm": "direct",
+      "run": 4,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3429,
+      "steps": 1,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/article",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 1358,
+        "output_tokens": 22
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 1376,
+        "executeMs": 501,
+        "verifyMs": 4
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=3",
+          "targetLabel": "link \"Article\" 当前值=空 /article",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/article",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.0001209,
+      "stderrTail": "  └─ [Step 1] 1887ms | click → ref=3 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 1 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 1376ms | 执行 501ms | 校验 4ms（合计 1887ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 1358 / output 22\r\n[168 \"ego-goal-43024-1797627163086\" closed]\r\n\r\n"
+    },
+    {
+      "task": "multi-step",
+      "arm": "decision",
+      "run": 4,
+      "model": "typesafe/jev-1.16",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 3250,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/docs/api",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 3915,
+        "output_tokens": 612
+      },
+      "phases": {
+        "observeMs": 7,
+        "decideMs": 742,
+        "executeMs": 991,
+        "verifyMs": 9
+      },
+      "serverModels": [
+        "typesafe/jev-1.16-20261216"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=4",
+          "targetLabel": "link \"Docs\" 当前值=空 /docs",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"API Reference\" 当前值=空 /docs/api",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs/api",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.000082215,
+      "stderrTail": "dom\r\n  └─ [Step 2] 771ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 7ms | 决策 742ms | 执行 991ms | 校验 9ms（合计 1749ms）\r\n服务端模型: typesafe/jev-1.16-20261216 | 端点 https://openrouter.ai/api/v1/decisions | 用量 input 3915 / output 612\r\n[169 \"ego-goal-19416-1797627166522\" closed]\r\n\r\n"
+    },
+    {
+      "task": "multi-step",
+      "arm": "direct",
+      "run": 4,
+      "model": "openai/gpt-4o-mini",
+      "success": true,
+      "exitCode": 0,
+      "wallMs": 5508,
+      "steps": 2,
+      "reason": "check_passed_after_step",
+      "error": null,
+      "url": "http://127.0.0.1:17539/docs/api",
+      "urlOk": true,
+      "checksOk": true,
+      "usage": {
+        "input_tokens": 2565,
+        "output_tokens": 44
+      },
+      "phases": {
+        "observeMs": 6,
+        "decideMs": 2914,
+        "executeMs": 1023,
+        "verifyMs": 6
+      },
+      "serverModels": [
+        "openai/gpt-4o-mini"
+      ],
+      "actions": [
+        {
+          "action": "click",
+          "target": "ref=4",
+          "targetLabel": "link \"Docs\" 当前值=空 /docs",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs",
+          "progressed": true
+        },
+        {
+          "action": "click",
+          "target": "ref=5",
+          "targetLabel": "link \"API Reference\" 当前值=空 /docs/api",
+          "text": null,
+          "error": null,
+          "urlAfter": "http://127.0.0.1:17539/docs/api",
+          "progressed": true
+        }
+      ],
+      "costUsd": 0.00022875,
+      "stderrTail": "ck → ref=4 | 观测:dom\r\n  └─ [Step 2] 1970ms | click → ref=5 | 观测:dom\r\n✅ [Ego-Jev] check() 在第 2 步动作后确认目标已达成\r\n阶段耗时: 观测 6ms | 决策 2914ms | 执行 1023ms | 校验 6ms（合计 3949ms）\r\n服务端模型: openai/gpt-4o-mini | 端点 https://openrouter.ai/api/v1 | 用量 input 2565 / output 44\r\n[170 \"ego-goal-72040-1797627169767\" closed]\r\n\r\n"
+    }
+  ]
+}
