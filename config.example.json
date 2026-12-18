@@ -1,0 +1,10 @@
+{
+  "provider": "openrouter",
+  "model": "typesafe/jev-1.16",
+  "baseUrl": "https://openrouter.ai/api/v1",
+  "keyFile": "~/.config/ego-lite-decision/openrouter.key",
+  "sdkPath": "",
+  "steps": 10,
+  "batch": false,
+  "visualFallback": false
+}

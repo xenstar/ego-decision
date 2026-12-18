@@ -1,0 +1,14 @@
+{
+  "name": "ego-decision",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Jev decision layer for Ego Lite",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
