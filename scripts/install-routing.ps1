@@ -18,7 +18,7 @@ For multi-step browser goals where the outcome can be checked from the final URL
 ego-goal --goal "<goal>" --url "<start-url>" --until "<success-url-substring>" --steps 10
 ```
 
-`ego-goal` runs the Jev 1.16 decision loop inside one Ego Lite process using the forked runtime. The agent sees only the final structured result. Use native `ego-browser` APIs for a single action, precise selectors, screenshots, files, downloads, network inspection, or bulk extraction. Read the `ego-decision` skill for details.
+`ego-goal` runs the Jev 1.16 decision loop inside one Ego Lite process and returns the final structured result. When the `ego-decision` skill is active, all browser work goes through `ego-goal`; do not fall back to native `ego-browser` scripts, screenshots, or coordinate clicks. Read the `ego-decision` skill for details.
 '@ + "`n" + $endMarker
 
 function Get-RoutingText([string]$text) {

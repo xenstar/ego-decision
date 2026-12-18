@@ -3,7 +3,23 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Jev decision layer for Ego Lite",
+  "description": "Jev decision layer for Ego Lite: run a multi-step browser goal in one persistent TaskSpace",
+  "keywords": [
+    "ego-lite",
+    "ego-browser",
+    "jev",
+    "browser-automation",
+    "ai-agent",
+    "openrouter"
+  ],
+  "homepage": "https://github.com/xenstar/ego-decision#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xenstar/ego-decision.git"
+  },
+  "bugs": {
+    "url": "https://github.com/xenstar/ego-decision/issues"
+  },
   "scripts": {
     "test": "node --test test/*.test.mjs"
   },

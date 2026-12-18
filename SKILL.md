@@ -106,5 +106,7 @@ If `ego-goal` returns `reason: "needs_user"`, `blocked`, `stuck`, `max_steps_rea
 ## References
 
 - [Decision layer details](references/decision-layer.md)
-- [Install or upgrade ego lite](references/install.md)
+- [Install or upgrade Ego Lite](references/install.md)
+- [Install Ego Lite on Windows](references/install-windows.md)
+- [Install Ego Lite on macOS](references/install-macos.md)
 - [Clear cookies, cache, or storage](references/clearing-state.md)
