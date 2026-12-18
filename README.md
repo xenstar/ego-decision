@@ -38,19 +38,27 @@ That is the part we built. Everything below is setup and reference, tucked away 
 
 ## 🚀 Get started
 
-1. Install [Ego Lite](https://github.com/citrolabs/ego-lite) with `ego-browser` on `PATH`.
-2. Put your OpenRouter key in `~/.config/ego-lite-decision/openrouter.key` and copy `config.example.json` to `~/.config/ego-lite-decision/config.json`.
-3. Install the skill. On Windows, run:
+### Install with your AI agent
 
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-routing.ps1
-   ```
+Copy this prompt into your AI agent and send it. The agent handles the download, config, skill install, and test.
 
-   On macOS or Linux, copy `SKILL.md` and `references/` into your agent's skills folder.
-4. Tag `@ego-decision` and say what you want.
+```text
+Install ego-decision from https://github.com/xenstar/ego-decision for me.
+
+1. Clone the repo into a sensible tools folder and tell me where it is.
+2. Check Node.js 22+ and Ego Lite (ego-browser on PATH). If Ego Lite is missing, download and install it from https://github.com/citrolabs/ego-lite and make sure ego-browser is on PATH.
+3. Ask me for my OpenRouter or TypeSafe API key. Save it to ~/.config/ego-lite-decision/openrouter.key, readable only by me. Never print it or commit it. Copy config.example.json to ~/.config/ego-lite-decision/config.json and set the provider if I use TypeSafe.
+4. Install the ego-decision skill for my agent:
+   - Windows: run scripts\install-routing.ps1
+   - macOS/Linux: copy SKILL.md and references/ into my agent's skills folder.
+5. Run node --test test\provider.test.mjs and confirm it passes.
+6. Tell me when I can use @ego-decision with a goal.
+```
+
+That is the whole install. When the agent says it is ready, tag `@ego-decision` and describe the goal.
 
 <details>
-<summary><b>⚙️ Full setup and configuration</b></summary>
+<summary><b>⚙️ Manual setup (if you are not using an AI agent)</b></summary>
 
 <br/>
 
@@ -105,9 +113,17 @@ Copy `config.example.json` to `config.json`:
 - `sdkPath`: leave empty to use the installed Ego Lite runtime. To use a built Ego Lite checkout instead, set it to the absolute path of `package/ego-browser/dist/out/index.js`.
 - `~/` expands to your home directory on Windows, macOS, and Linux.
 
-**What the installer does**
+**Install the skill**
 
-On Windows, `scripts\install-routing.ps1` installs `ego-goal.cmd` in `%USERPROFILE%\.local\bin`, the `ego-decision` skill, and the optional `ego-browser` routing overlay. Revert the overlay with `scripts\install-routing.ps1 -Restore`.
+On Windows, run:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-routing.ps1
+```
+
+That installs `ego-goal.cmd` in `%USERPROFILE%\.local\bin`, the `ego-decision` skill, and the optional `ego-browser` routing overlay. Revert the overlay with `scripts\install-routing.ps1 -Restore`.
+
+On macOS or Linux, copy `SKILL.md` and `references/` into your agent's skills folder.
 
 </details>
 
