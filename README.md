@@ -341,7 +341,7 @@ Issues and pull requests are welcome. Open an issue first for larger changes so 
 Copyright © 2026 [xenstar][profile-link]. <br />
 This project is [MIT](./LICENSE) licensed.
 
-> _README layout follows [🧙‍♂️ Readme Wizard](https://github.com/lobehub/lobe-readme-wizard 'Generate lobe style product README by MAGIC')_
+
 
 <!-- LINK GROUP -->
 
