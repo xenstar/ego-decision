@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { applyBootstrapClassification, classifyRuntimeFailure } from "../lib/runtime-failure.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ENGINE = resolve(__dirname, "..", "decider-loop.mjs");
@@ -367,18 +368,37 @@ if (failure) throw new Error(failure);
   let result = null;
   try { result = JSON.parse(await readFile(resultFile, "utf8")); } catch {}
   await rm(tempDir, { recursive: true, force: true }).catch(() => {});
+  const jsonOutPath = args["json-out"] || config.jsonOut
+    ? resolve(expandHome(args["json-out"] || config.jsonOut))
+    : null;
   if (!result) {
+    const failure = classifyRuntimeFailure({ exitCode, stdout, stderr });
+    if (stderr.trim()) failure.stderr = stderr.trim().slice(0, 4000);
     console.error("ego-goal: Ego runtime produced no result (exit " + exitCode + ").");
+    if (failure.reason === "sandbox_blocked") {
+      console.error("ego-goal: sandbox_blocked - the agent sandbox blocked the local ego_cli bootstrap.");
+      console.error("ego-goal: rerun this same command with Full Access; do not fall back to computer use or another browser.");
+      console.error("ego-goal: if escalation is disabled, ask the user once to enable Full Access or approval mode, then retry.");
+    }
     if (stderr.trim()) console.error(stderr.trim());
-    return 1;
+    if (jsonOutPath) {
+      await writeFile(jsonOutPath, JSON.stringify(failure, null, 2));
+      console.error("ego-goal: failure written to " + jsonOutPath);
+    }
+    console.log(JSON.stringify({ exitCode, result: failure }, null, 2));
+    return failure.reason === "sandbox_blocked" ? exitCode || 1 : 1;
   }
-  if (args["json-out"] || config.jsonOut) {
-    const outPath = resolve(expandHome(args["json-out"] || config.jsonOut));
-    await writeFile(outPath, JSON.stringify(result, null, 2));
-    console.log("ego-goal: result written to " + outPath);
+  result = applyBootstrapClassification(result);
+  if (!result.success && result.reason === "sandbox_blocked") {
+    console.error("ego-goal: sandbox_blocked - rerun this same command with Full Access; do not fall back to computer use or another browser.");
+  }
+  if (jsonOutPath) {
+    await writeFile(jsonOutPath, JSON.stringify(result, null, 2));
+    console.log("ego-goal: result written to " + jsonOutPath);
   }
   console.log(JSON.stringify({ exitCode, result }, null, 2));
-  return result.success ? 0 : 1;
+  if (result.success) return 0;
+  return result.reason === "sandbox_blocked" ? 5 : 1;
 }
 
 main().then((code) => { process.exitCode = code; }).catch((error) => {

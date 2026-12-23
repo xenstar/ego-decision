@@ -1178,6 +1178,35 @@ function selectInPage(payload) {
   return { ok: true, selected: Array.from(option.textContent.trim()).slice(0, 40).join("") };
 }
 
+/**
+ * Scroll one step proportional to the current viewport height.
+ * A fixed 600px step overshoots short windows and makes controls jump above
+ * the viewport, causing down/up oscillation. Keep the step below the viewport
+ * height so below-the-fold controls stay reachable on any page.
+ */
+export function scrollDeltaForViewport(viewportH, direction = "down") {
+  const height = Number(viewportH);
+  const step = Number.isFinite(height) && height > 0
+    ? Math.max(64, Math.min(600, Math.round(height * 0.8)))
+    : 600;
+  return direction === "up" ? -step : step;
+}
+
+/**
+ * Keep an automatic reveal moving in the same direction until the page edge.
+ * A single reveal can land with a far target still outside the viewport; only
+ * stop when that direction can no longer scroll (or the reveal budget ends).
+ */
+export function chooseRevealDirection(lastDirection, scrollInfo) {
+  const canDown = Boolean(scrollInfo?.canScrollDown);
+  const canUp = Boolean(scrollInfo?.canScrollUp);
+  if (lastDirection === "up") return canUp ? "up" : null;
+  if (lastDirection === "down") return canDown ? "down" : null;
+  if (canDown) return "down";
+  if (canUp) return "up";
+  return null;
+}
+
 /** 页面内：滚动页面（返回是否真的滚动了，供调用方决定要不要退回鼠标滚轮） */
 function scrollInPage(delta) {
   const before = scrollY;
@@ -3294,7 +3323,7 @@ export async function runJevStep(page, goal, options = {}) {
           }
 
           if (subAct === "scroll_down" || subAct === "scroll_up") {
-            const delta = subAct === "scroll_down" ? 600 : -600;
+            const delta = scrollDeltaForViewport(scrollInfo?.viewportH, subAct === "scroll_up" ? "up" : "down");
             bump(metrics, "page.evaluate");
             const scrolled = await page.evaluate(scrollInPage, delta);
             if (scrolled && !scrolled.moved) {
@@ -3399,7 +3428,7 @@ export async function runJevStep(page, goal, options = {}) {
         executed = validTarget;
       }
     } else if (action === "scroll_down" || action === "scroll_up") {
-      const delta = action === "scroll_down" ? 600 : -600;
+      const delta = scrollDeltaForViewport(scrollInfo?.viewportH, action === "scroll_up" ? "up" : "down");
       bump(metrics, "page.evaluate");
       const scrolled = await page.evaluate(scrollInPage, delta);
       if (scrolled && !scrolled.moved) {
@@ -3668,6 +3697,7 @@ export async function runJevAutonomousLoop(page, goal, options = {}) {
   let guardRejectedStreak = 0;
   let revealAttempts = 0;
   let revealExhausted = false;
+  let lastRevealDirection = null;
   let nextReveal = null;
   const seenObservations = new Set();
   const scrollDecisions = new Map();
@@ -3840,6 +3870,7 @@ export async function runJevAutonomousLoop(page, goal, options = {}) {
     if (verifiedActionProgress) {
       revealAttempts = 0;
       revealExhausted = false;
+      lastRevealDirection = null;
       scrollDecisions.clear();
     } else if (newObservation && !revealForStep) {
       // Genuine new observation at this position (e.g. dynamic feed update) clears
@@ -3864,23 +3895,25 @@ export async function runJevAutonomousLoop(page, goal, options = {}) {
       lastScrollDecision = null;
     }
     if (unreachable) {
-      // 滚动没有带来任何新元素 → 计入无进展，且不再继续滚（不允许用滚动无限续命）
-      const revealedNothing = Boolean(result.revealed) && (result.newTargetCount ?? 0) === 0;
-      if (revealedNothing) {
+      // 只有滚动本身没有移动（到达边界）才耗尽揭示；单次未发现新元素时继续同向滚动
+      const revealStalled = Boolean(result.revealed) && result.revealed.moved === false;
+      if (revealStalled) {
         revealExhausted = true;
         noProgressStreak += 1;
       }
-      const canGo = options.observe !== "snapshot" &&
-        Boolean(result.scrollInfo && (result.scrollInfo.canScrollDown || result.scrollInfo.canScrollUp));
-      if (!revealExhausted && canGo && revealAttempts < (options.maxReveals ?? 4)) {
+      const direction = options.observe === "snapshot"
+        ? null
+        : chooseRevealDirection(lastRevealDirection, result.scrollInfo);
+      if (!revealExhausted && direction && revealAttempts < (options.maxReveals ?? 6)) {
         revealAttempts += 1;
+        lastRevealDirection = direction;
         nextReveal = {
-          direction: result.scrollInfo.canScrollDown ? "down" : "up",
+          direction,
           viewportH: result.scrollInfo.viewportH,
         };
         log(
-          `  └─ [Step ${step}] 目标在视口外：${result.scrollInfo.canScrollDown ? "下" : "上"}滚一屏后重新观测` +
-            `（第 ${revealAttempts}/${options.maxReveals ?? 4} 次）`
+          `  └─ [Step ${step}] 目标在视口外：${direction === "down" ? "下" : "上"}滚一屏后重新观测` +
+            `（第 ${revealAttempts}/${options.maxReveals ?? 6} 次）`
         );
         if (result.reason === "no_targets") await sleep(options.noTargetsDelay ?? 700);
         else history.push(result);

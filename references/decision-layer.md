@@ -49,7 +49,7 @@ The decision loop supports the core Ego interaction actions:
 - `accept_dialog`, `dismiss_dialog`
 - `done`, `blocked`
 
-Advanced capabilities such as file upload/download, screenshots, network inspection, and arbitrary page JavaScript/CDP are not decision operations. If a task needs one of those while `ego-decision` is active, tell the user and ask whether to switch to native Ego; do not silently fall back.
+For a genuinely unsupported operation, follow the temporary handoff in `../SKILL.md`. Use only `ego-browser` for that one step, verify it and immediately resume `ego-goal`. Ordinary website interactions (including scrolling and below-the-fold controls) stay inside `ego-goal`.
 
 ## Pre-flight workflow
 
@@ -71,20 +71,23 @@ When a click opens a new tab, `ego-goal` follows it and remembers the previous t
 
 ## Result
 
-The result includes `success`, `reason`, `steps`, `spaceId`, `retained`, and `finalPage` with `url`, `title`, up to 6000 characters of visible `text` (including open shadow roots), and `rows` from `table tr` / `[role=row]`. For async tables/logs, use `--wait-for-selector` or `--wait-for-text`; otherwise the table may be empty at capture time. A model-reported `jev_done` is unverified unless `--until` passes.
+The result includes `success`, `reason`, `steps`, `spaceId`, `retained`, and `finalPage` with `url`, `title`, up to 6000 characters of visible `text` (including open shadow roots), and `rows` from `table tr` / `[role=row]`. For async tables/logs, use `--wait-for-selector` or `--wait-for-text`; otherwise the table may be empty at capture time. A model-reported `jev_done` is unverified unless `--until` passes. If the Ego runtime cannot be reached at all, the CLI emits a structured failure with `reason: "sandbox_blocked"` and a `remediation` when the local bootstrap is blocked by the command sandbox.
 
 ## Handoff reasons
 
 - `needs_user`: Ego transferred control to the user, usually for a browser permission prompt. Ask the user to handle it, then rerun; the retained `ego-goal` space is reused and takeover is handled by `ego-goal`.
-- `exception` with `finalPage`: the loop stopped on an unexpected error; the LLM decides whether to rerun `ego-goal` or hand off to the user. Do not switch to native Ego.
-- `blocked` / `stuck` / `no_targets` / `max_steps_reached`: the LLM can revise the goal and rerun `ego-goal`, or ask the user; do not switch to native Ego and do not blindly repeat public writes.
+- For `sandbox_blocked`, exit 5, or `Failed to connect to ego_cli bootstrap`: follow **Sandbox bootstrap blocked** in Troubleshooting. Retry with Full Access; do not switch to computer use, a built-in browser, or `ego-browser`.
+- For `exception`, inspect the error and current page before recovery. If the error is `fetch failed` or a DNS/egress failure to the provider (`getaddrinfo ENOTFOUND openrouter.ai`, `EAI_AGAIN`, timeout), follow **Provider fetch failures** in Troubleshooting; this is not a browser capability gap.
+- For `blocked`, `stuck`, `no_targets` or `max_steps_reached`, revise the goal and rerun `ego-goal`; use the scoped handoff only for a genuinely unsupported capability. Check prior writes first.
 - Shell quoting errors are outside the loop; double-quote URLs containing `&` and rerun.
 
 ## Troubleshooting
 
 - If the goal fails with `stuck`, `max_steps_reached`, or `no_targets`, read the result and inspect the retained `spaceId`; do not blindly retry a public write.
-- If a transient fetch error occurs, the provider retries once. If it still fails, report the error and do not loop.
-- If content is missing from `finalPage.text`, rerun `ego-goal` with a read-only goal or report the limitation; do not switch to native `ego-browser` while `ego-decision` is active.
+- **Sandbox bootstrap blocked:** `Failed to connect to ego_cli bootstrap` (exit 5, or `reason: "sandbox_blocked"`) means the command sandbox blocks the local Ego Lite bootstrap, not that Ego or the browser is broken. In Codex or ChatGPT desktop, rerun the exact same `ego-goal` command with Full Access / escalation when approval is allowed. If the session forbids escalation or sets approval to `never`, ask the user once to switch to Full Access or enable approval mode, then rerun; do not attempt forbidden parameters and do not fall back to computer use or another browser. In Codex, set `approval_policy = "on-request"` in `~/.codex/config.toml` (a `never` policy cannot prompt for escalation) and restart the session. The failure occurs before any browser action, so a straight rerun is safe; if an earlier run already acted, check `finalPage` and `spaceId` first.
+- **Provider fetch failures:** `fetch failed` alone is not the diagnosis. Inspect its `cause` and stderr. For sandbox DNS or egress errors to the provider, rerun the same `ego-goal` with network permission (outside the sandbox or with the needed approval), keeping the same goal, `--space`, and `--tab`. Check whether any browser action occurred before retrying; a failure before the loop starts is safe to rerun, while a run that already acted in the browser must resume without duplicating writes. Only if the network-enabled rerun fails, report the underlying error; do not loop.
+- Recover missing text with a targeted read; use the scoped handoff only for a genuinely unsupported operation.
 - **URLs with `&`:** wrap the URL in double quotes. In cmd/PowerShell, an unquoted or single-quoted URL containing `&` can be split by the shell and produce errors like `'ns' is not recognized` or `'abbucket' is not recognized`. That failure is shell quoting, not Jev.
-- **Local-network permission prompt:** Taobao/Tmall and similar pages can trigger an Ego Lite permission prompt for local network access. The browser hands control to the user and `ego-goal` may exit with `reason: "exception"` while retaining `spaceId`. Stop, ask the user to allow it, then resume with `takeOverTaskSpace` or rerun `ego-goal`.
-- **Screenshots:** `ego-goal` uses the DOM element table, not screenshots. While `ego-decision` is active, do not use screenshots or coordinate clicks as a fallback; revise the goal and rerun `ego-goal` or hand off to the user.
+- **Local-network permission prompt:** Some pages can trigger an Ego Lite permission prompt for local network access. The browser hands control to the user and `ego-goal` may exit with `reason: "exception"` while retaining `spaceId`. Stop, ask the user to allow it, then resume with `takeOverTaskSpace` or rerun `ego-goal`.
+- Scrolling uses a step proportional to the current viewport height, so below-the-fold controls stay reachable even in a short window.
+- Use native screenshots only within the scoped handoff when necessary.

@@ -57,6 +57,8 @@ Install ego-decision from https://github.com/xenstar/ego-decision for me.
 
 That is the whole install. When the agent says it is ready, tag `@ego-decision` and describe the goal.
 
+**Codex users:** keep `approval_policy = "on-request"` in `~/.codex/config.toml` (not `never`). Codex runs shell commands in a sandbox that cannot reach the local Ego Lite bootstrap; with `never`, `ego-goal` cannot request escalation and exits with `sandbox_blocked`. The Windows installer links the skill into `~/.codex/skills`.
+
 <details>
 <summary><b>⚙️ Manual setup (if you are not using an AI agent)</b></summary>
 
@@ -121,7 +123,7 @@ On Windows, run:
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\install-routing.ps1
 ```
 
-That installs `ego-goal.cmd` in `%USERPROFILE%\.local\bin`, the `ego-decision` skill, and the optional `ego-browser` routing overlay. Revert the overlay with `scripts\install-routing.ps1 -Restore`.
+That installs `ego-goal.cmd` in `%USERPROFILE%\.local\bin` and the `ego-decision` skill, and repairs any legacy overlay copies of the official `ego-browser` skill back into junctions. It never edits the official `ego-browser` skill. Run `scripts\install-routing.ps1 -Restore` to remove the legacy overlay state and restore the official skill paths.
 
 On macOS or Linux, copy `SKILL.md` and `references/` into your agent's skills folder.
 
@@ -238,7 +240,7 @@ Async tables and logs may render after Jev declares done. Use `--wait-for-select
 
 **Supported decision operations**
 
-Click, hover, type, select, scroll, wait, reload, back, tab switching (next/prev/close), press Enter/Escape, and accept/dismiss dialogs. For file upload/download, screenshots, network inspection, or arbitrary page JavaScript, stop and ask the user whether to switch to native Ego.
+Click, hover, type, select, scroll, wait, reload, back, tab switching (next/prev/close), press Enter/Escape, and accept/dismiss dialogs. Scrolling adapts to the current viewport height so below-the-fold controls stay reachable. Ordinary website interactions stay inside `ego-goal`; for a genuinely unsupported operation, follow the temporary handoff in `SKILL.md`, use only `ego-browser` for that one step, verify it and immediately resume `ego-goal`.
 
 </details>
 
@@ -282,15 +284,16 @@ The key is never printed. The parent CLI reads it and passes it to the Ego runti
 
 <br/>
 
-`SKILL.md` is the `ego-decision` skill. It is an exclusive Jev path for Ego Lite and covers:
+`ego-decision` uses the Jev decision loop and covers the following workflows.
 
 - Pre-flight research with Exa, TinyFish fallback, then Second Judge before browsing
 - Persistent TaskSpace and kept tabs
 - New-tab following and multi-tab back/switch/close
 - Final page text, table rows, shadow-root capture, wait controls, `--tab`, and `--json-out`
-- Handoff rules for permission prompts, blockers, and shell quoting
+- Handoff rules for permission prompts, blockers, shell quoting, and provider network failures (retry the same goal with network permission instead of stopping at `fetch failed`)
+- Sandbox/bootstrap recovery: detects `Failed to connect to ego_cli bootstrap` / `sandbox_blocked`, retries the same `ego-goal` command with Full Access when permitted, asks the user once to enable Full Access or approval mode when approval is `never` or escalation is forbidden, and never falls back to computer use or another browser
 
-Once `ego-decision` is active, every browser step in that conversation goes through `ego-goal`. The official `ego-browser` skill stays untouched.
+Any browser task starts by creating one `ego-goal` goal and running it; Jev handles the site's clicks, scrolls, forms and navigation. For a genuinely unsupported operation, follow the temporary handoff in `SKILL.md`. Use only `ego-browser` for that one step, verify it and immediately resume `ego-goal`.
 
 See [references/decision-layer.md](references/decision-layer.md) for the detailed command and lifecycle notes.
 
